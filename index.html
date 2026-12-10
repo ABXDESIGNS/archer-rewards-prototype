@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Archer Rewards: clickable prototype v1</title>
+<meta name="claude:search" content="A clickable prototype of a truck stop rewards program, with made-up data. Tap through a driver's phone app, a cashier's counter screen and an owner console: join, show a membership card, record a fuel purchase, run a morning check and pick a reward. Black, white and red phone-style screens. Also called a loyalty app mockup or demo.">
+<style>
+/* Archer Rewards clickable prototype. Colours and shapes follow the Archer Travel Center brand guide (Mile Marker). */
+:root {
+  --black: #000000; --white: #FFFFFF; --red: #DA291C; --green: #007E43; --dark-green: #006A3C;
+  --ink: #121212; --muted: #595959; --line: #DEDDD8; --paper: #F2F1EC; --soft: #F7F6F3; --night: #161616; --night-line: #333333;
+  --cond: "ABC Gravity Condensed", "HelveticaNeue-CondensedBlack", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+  --sans: "ABC Gravity", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.45 var(--sans); }
+button { font: inherit; color: inherit; }
+.page { max-width: 1080px; margin: 0 auto; padding: 28px 20px 48px; }
+
+.eyebrow { font: 700 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.notice { margin: 18px 0 22px; padding: 12px 14px; background: var(--white); border: 1px solid var(--line); border-left: 6px solid var(--black); font-size: 14px; }
+.notice strong { font-weight: 700; }
+
+
+
+.stage { display: flex; flex-wrap: wrap; gap: 28px 36px; justify-content: center; align-items: flex-start; }
+.device-label { font: 700 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px 6px; }
+.phone { width: 322px; max-width: 100%; }
+.phone-frame { height: 664px; background: #0c0c0c; border-radius: 40px; padding: 11px; box-shadow: 0 18px 40px rgba(0,0,0,.18), 0 2px 0 rgba(255,255,255,.08) inset; }
+.phone-screen { position: relative; height: 100%; border-radius: 30px; overflow: hidden; background: var(--white); display: flex; flex-direction: column; }
+.desktop { flex: 1 1 520px; max-width: 660px; min-width: 300px; }
+.desktop-frame { background: var(--white); border: 1px solid #c9c8c2; border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.12); }
+.browser-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: #e9e8e3; border-bottom: 1px solid #d2d1cb; }
+.browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: #bdbcb6; display: block; }
+.browser-bar span { margin-left: 10px; font: 12px/1 var(--mono); color: var(--muted); background: var(--white); padding: 6px 10px; border-radius: 6px; flex: 1; }
+
+.legend { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0; border: 1px solid var(--line); background: var(--white); }
+.legend div { padding: 14px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; font-size: 13.5px; color: var(--muted); }
+.legend h3 { margin: 0 0 6px; font: 700 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+
+/* ---------- shared app pieces ---------- */
+.screen { display: flex; flex-direction: column; height: 100%; }
+.grow { flex: 1; min-height: 0; }
+.pad { padding: 16px 18px; }
+.label { font: 700 10.5px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.big { font: 900 76px/0.86 var(--cond); letter-spacing: .005em; }
+.example-tag { display: inline-block; font: 700 9.5px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; border: 1px dashed currentColor; padding: 3px 5px; opacity: .75; vertical-align: middle; }
+.btn { display: flex; align-items: center; justify-content: center; min-height: 50px; width: 100%; border: 0; font: 700 15px/1 var(--sans); letter-spacing: .02em; }
+.btn.red { background: var(--red); color: var(--white); clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+.btn.black { background: var(--black); color: var(--white); }
+.btn.ghost { background: transparent; color: inherit; border: 1.5px solid currentColor; }
+.status { display: inline-flex; align-items: center; gap: 6px; font: 700 11px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; }
+.status svg { width: 12px; height: 12px; flex: none; }
+.status.wait { border: 1.5px solid var(--ink); color: var(--ink); }
+.status.ok { background: var(--green); color: var(--white); }
+.status.done { background: #E7E6E1; color: var(--ink); }
+.status.flag { border: 1.5px solid var(--ink); background: var(--ink); color: var(--white); }
+
+/* ---------- customer app ---------- */
+.app-top { background: var(--black); color: var(--white); display: flex; align-items: center; gap: 10px; padding: 16px 18px 14px; }
+.app-top img { width: 30px; height: auto; display: block; }
+.app-top .name { font: 900 19px/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.app-top .hi { margin-left: auto; font-size: 13px; color: #cfcfcf; white-space: nowrap; }
+.tabs { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); background: var(--white); padding: 6px 4px 10px; }
+.tabs button { display: grid; justify-items: center; gap: 4px; font: 600 10px/1 var(--sans); color: var(--muted); padding-top: 6px; }
+.tabs svg { width: 20px; height: 20px; }
+.tabs .on { color: var(--ink); }
+.tabs .on::before { content: ""; width: 18px; height: 3px; background: var(--ink); margin-top: -6px; }
+.tabs .card-tab { color: var(--white); }
+.tabs .card-tab b { display: grid; place-items: center; width: 46px; height: 46px; margin-top: -22px; background: var(--black); border: 3px solid var(--white); border-radius: 12px; }
+.tabs .card-tab em { font-style: normal; color: var(--muted); }
+.tabs.dark { background: var(--black); border-top-color: var(--night-line); }
+.tabs.dark button { color: #a9a9a9; }
+.tabs.dark .card-tab b { border-color: var(--black); background: var(--white); color: var(--black); }
+.tabs.dark .card-tab em { color: var(--white); }
+
+.join-hero { background: var(--black); padding: 26px 0 30px 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), 0 100%); }
+.join-hero img { width: 240px; display: block; margin-left: 18px; }
+.join h2 { font: 900 30px/0.95 var(--cond); text-transform: uppercase; margin: 10px 0 4px; }
+.join p { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+.field { display: block; margin-bottom: 9px; }
+.field span { display: block; font: 700 10.5px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+.field input { display: flex; align-items: center; height: 42px; padding: 0 12px; border: 1.5px solid var(--ink); font-weight: 400; font-size: 15px; background: var(--white); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.check { display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; margin: 7px 0; color: var(--ink); }
+.check i { flex: none; width: 18px; height: 18px; border: 1.5px solid var(--ink); display: grid; place-items: center; margin-top: 1px; }
+.check i.on { background: var(--ink); }
+.check i.on::after { content: ""; width: 9px; height: 5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translateY(-1px); }
+.address { text-align: center; font: 700 10.5px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
+
+.card-screen { background: var(--black); color: var(--white); }
+.card-face { margin: 6px 18px 0; padding: 20px 18px 22px; background: var(--night); border: 1px solid var(--night-line); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%); }
+.card-face .qr { background: var(--white); padding: 12px; width: 204px; margin: 0 auto 16px; }
+.card-face .who-name { font: 900 46px/0.9 var(--cond); text-transform: uppercase; letter-spacing: .01em; }
+.card-face .code { font: 13px/1 var(--mono); color: #cfcfcf; margin-top: 8px; letter-spacing: .06em; }
+.tip { text-align: center; color: #b5b5b5; font-size: 12.5px; padding: 14px 24px 0; }
+.qr svg { display: block; width: 100%; height: auto; }
+
+.points { background: var(--black); color: var(--white); padding: 4px 18px 34px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), 0 100%); }
+.points .label { color: #cfcfcf; }
+.points .big { margin-top: 8px; display: flex; align-items: flex-end; gap: 10px; }
+.points .big small { font: 700 12px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #cfcfcf; padding-bottom: 8px; }
+.points .bar { width: 64px; height: 6px; background: var(--red); margin-top: 12px; clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+.block { border: 1px solid var(--line); padding: 12px 14px; margin-bottom: 10px; background: var(--white); }
+.block h4 { margin: 8px 0 2px; font: 700 15px/1.2 var(--sans); }
+.block p { margin: 0; font-size: 12.5px; color: var(--muted); }
+.block.ok-line { border-left: 5px solid var(--green); }
+.reward { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.reward:first-of-type { border-top: 0; }
+.reward b { font-size: 14px; }
+.reward small { grid-column: 1; color: var(--muted); font-size: 12px; }
+.reward .get { grid-row: 1 / span 2; grid-column: 2; font: 700 12px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; border: 1.5px solid var(--ink); padding: 9px 12px; }
+.progress { height: 8px; background: #E7E6E1; margin-top: 10px; }
+.progress i { display: block; height: 100%; background: var(--ink); }
+.section-title { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 8px; }
+
+.redeem { text-align: center; }
+.redeem h2 { font: 900 30px/0.95 var(--cond); text-transform: uppercase; margin: 4px 0 4px; }
+.redeem .qr { width: 178px; margin: 12px auto 10px; padding: 10px; border: 1.5px solid var(--ink); }
+.redeem .digits { font: 900 52px/1 var(--cond); letter-spacing: .08em; }
+.redeem .left { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; margin: 6px 0 10px; }
+.redeem .left svg { width: 14px; height: 14px; }
+
+.row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.row b { font-size: 14.5px; }
+.row small { color: var(--muted); font-size: 12px; }
+.row .amt { font: 900 26px/1 var(--cond); text-align: right; }
+.row .st { grid-column: 1 / -1; }
+
+/* ---------- counter app ---------- */
+.counter { background: var(--night); color: var(--white); }
+.counter-top { display: flex; align-items: center; gap: 10px; padding: 16px 18px 14px; margin-bottom: 14px; background: var(--black); }
+.counter-top img { width: 28px; }
+.counter-top .name { font: 900 19px/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; }
+.counter-top .cashier { margin-left: auto; font-size: 12px; color: #cfcfcf; border: 1px solid var(--night-line); padding: 6px 8px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; margin: 0 18px 14px; border: 1px solid var(--night-line); }
+.seg button { text-align: center; padding: 13px 2px; font: 700 11px/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: #a9a9a9; white-space: nowrap; }
+.seg .on { background: var(--white); color: var(--black); }
+.finder { position: relative; margin: 22px 34px 14px; aspect-ratio: 1; display: grid; place-items: center; text-align: center; background: #0b0b0b; }
+.finder::before, .finder::after, .finder i::before, .finder i::after { content: ""; position: absolute; width: 34px; height: 34px; border: 4px solid var(--white); }
+.finder::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.finder::after { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.finder i::before { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.finder i::after { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+.finder b { font: 900 30px/1 var(--cond); text-transform: uppercase; letter-spacing: .03em; }
+.finder small { display: block; color: #b5b5b5; margin-top: 8px; font-size: 12.5px; }
+.shift { margin: auto 18px 18px; padding-top: 12px; border-top: 1px solid var(--night-line); font-size: 12.5px; color: #cfcfcf; display: flex; justify-content: space-between; }
+.shift b { color: var(--white); font: 900 22px/1 var(--cond); display: block; margin-bottom: 3px; }
+.member { display: flex; align-items: center; gap: 10px; margin: 0 18px 10px; padding: 10px 12px; background: var(--white); color: var(--black); }
+.member b { font: 900 26px/1 var(--cond); text-transform: uppercase; }
+.member .status { margin-left: auto; }
+.entry { margin: 0 18px 8px; }
+.entry span { display: block; font: 700 10.5px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #cfcfcf; margin-bottom: 5px; }
+.entry b { display: flex; align-items: center; justify-content: space-between; height: 50px; padding: 0 12px; background: #0b0b0b; border: 1.5px solid #6b6b6b; font: 900 30px/1 var(--cond); letter-spacing: .04em; }
+.entry.active b { border-color: var(--white); }
+.entry.active b::after { content: ""; width: 2px; height: 28px; background: var(--white); }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 18px 10px; }
+.keys button { display: grid; place-items: center; height: 44px; background: #262626; font: 700 18px/1 var(--sans); }
+.counter .btn { width: auto; margin: auto 18px 18px; }
+.done-mark { width: 96px; height: 96px; border-radius: 50%; background: var(--green); display: grid; place-items: center; margin: 0 auto 18px; }
+.done-mark svg { width: 46px; height: 46px; }
+.center { text-align: center; padding: 0 26px; }
+.perk { margin: 20px 18px 0; padding: 12px 14px; border: 1px solid var(--night-line); }
+.perk .q { font: 700 10.5px/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #cfcfcf; }
+.perk b { display: block; font: 900 23px/1.05 var(--cond); text-transform: uppercase; letter-spacing: .01em; margin: 8px 0 6px; color: var(--white); }
+.perk small { display: block; color: #cfcfcf; font-size: 12px; line-height: 1.35; }
+.center h2 { font: 900 44px/0.95 var(--cond); text-transform: uppercase; margin: 0 0 8px; }
+.center p { color: #cfcfcf; margin: 0; }
+.todo { margin: 14px 18px; padding: 0; list-style: none; counter-reset: s; }
+.todo li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--night-line); font-size: 14.5px; }
+.todo li::before { content: counter(s); width: 30px; height: 30px; display: grid; place-items: center; border: 1.5px solid var(--white); font-weight: 700; }
+.fine { margin: 0 18px 12px; font-size: 12px; color: #b5b5b5; }
+
+/* ---------- admin console ---------- */
+.admin { padding: 18px 20px 20px; }
+.admin-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.admin-head img { width: 34px; background: var(--black); padding: 6px; box-sizing: content-box; }
+.admin-head h3 { margin: 0; font: 900 24px/1 var(--cond); text-transform: uppercase; letter-spacing: .02em; }
+.admin-head small { display: block; color: var(--muted); font: 400 12.5px/1.2 var(--sans); margin-top: 4px; text-transform: none; letter-spacing: 0; }
+.admin-head .example-tag { margin-left: auto; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.tile { border: 1px solid var(--line); padding: 12px; }
+.tile .label { color: var(--muted); line-height: 1.25; min-height: 26px; }
+.tile b { display: block; font: 900 40px/1 var(--cond); margin-top: 8px; }
+.tile small { color: var(--muted); font-size: 12px; }
+.tile.dark { background: var(--black); color: var(--white); border-color: var(--black); }
+.tile.dark .label, .tile.dark small { color: #cfcfcf; }
+.panel { border: 1px solid var(--line); padding: 12px 14px; margin-bottom: 10px; }
+.import { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.import b { font-size: 14.5px; }
+.import small { color: var(--muted); }
+.import .status { margin-left: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font: 700 10.5px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 8px 8px 0; }
+td { padding: 10px 8px 10px 0; border-top: 1px solid var(--line); vertical-align: top; }
+td small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.review { display: inline-block; font: 700 11px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; border: 1.5px solid var(--ink); padding: 8px 10px; white-space: nowrap; }
+.bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 110px; margin-top: 10px; }
+.bars div { display: grid; grid-template-rows: 1fr auto; height: 100%; gap: 6px; }
+.bars i { display: block; align-self: end; background: #cfcec8; }
+.bars div.today i { background: var(--ink); }
+.bars span { font: 700 10px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: center; }
+
+.kv { display: grid; grid-template-columns: 92px 1fr; gap: 2px 10px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.kv span { color: var(--muted); font-size: 12.5px; padding-top: 2px; }
+.kv small { grid-column: 2; color: var(--muted); font-size: 12px; }
+.toggle { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; }
+.toggle i { width: 46px; height: 26px; border: 1.5px solid var(--ink); border-radius: 999px; position: relative; display: block; }
+.toggle i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); }
+.toggle em { font-style: normal; font: 700 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; grid-column: 2; text-align: center; }
+.plain-link { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 14px; }
+.scroll-x { overflow-x: auto; }
+.scroll-x table { min-width: 540px; }
+.yn { font: 700 11px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 4px 7px; border: 1.5px solid var(--ink); white-space: nowrap; }
+.yn.yes { background: var(--ink); color: var(--white); }
+h1 { font: 900 44px/0.95 var(--cond); letter-spacing: .01em; text-transform: uppercase; margin: 10px 0 6px; }
+
+/* ================= prototype: real controls ================= */
+button { -webkit-appearance: none; appearance: none; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:disabled { cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.counter button:focus-visible, .card-screen button:focus-visible, .side button:focus-visible { outline-color: var(--white); }
+.btn { cursor: pointer; text-align: center; }
+.btn:disabled { opacity: .4; }
+.body { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.actions { padding-top: 10px; display: grid; gap: 8px; border-top: 1px solid var(--line); background: var(--white); }
+.helper { justify-self: center; min-height: 44px; font-size: 12.5px; font-weight: 700; text-decoration: underline dashed; text-underline-offset: 4px; color: var(--muted); }
+.h-big { font: 900 40px/0.92 var(--cond); text-transform: uppercase; letter-spacing: .01em; margin: 6px 0 6px; }
+.sub { margin: 0 0 14px; color: var(--muted); }
+.gets { list-style: none; margin: 0 0 12px; padding: 0; }
+.gets li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.gets svg { width: 18px; height: 18px; margin-top: 2px; }
+.how { font-size: 12.5px; color: var(--muted); margin: 0; }
+.mini-top { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px 4px 4px; }
+.mini-top button { min-height: 44px; padding: 0 12px; font-weight: 700; }
+.mini-top img { width: 26px; background: var(--black); padding: 6px; box-sizing: content-box; display: block; }
+.join { background: var(--white); }
+.join h2 { margin-top: 0; }
+.field input { width: 100%; height: 46px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: 0; font: 400 16px/1 var(--sans); background: var(--white); color: var(--ink); -webkit-appearance: none; appearance: none; }
+.field.bad input { border-width: 3px; }
+.err { display: flex; gap: 6px; align-items: flex-start; font-size: 12.5px; font-weight: 700; margin: 5px 0 2px; }
+.err::before { content: "!"; flex: none; width: 16px; height: 16px; background: var(--ink); color: var(--white); display: grid; place-items: center; font-size: 11px; line-height: 1; }
+.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; margin: -2px 0 9px; border: 1.5px dashed var(--ink); font-size: 12.5px; font-weight: 700; }
+.check { cursor: pointer; align-items: center; min-height: 44px; margin: 0; }
+.check input { -webkit-appearance: none; appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border: 1.5px solid var(--ink); border-radius: 0; background: var(--white); display: grid; place-items: center; cursor: pointer; }
+.check input:checked { background: var(--ink); }
+.check input:checked::after { content: ""; width: 11px; height: 6px; border-left: 2.5px solid var(--white); border-bottom: 2.5px solid var(--white); transform: rotate(-45deg) translateY(-1px); }
+.links { display: flex; gap: 16px; flex-wrap: wrap; }
+.links button { min-height: 44px; font-size: 12.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.field input.code-input { width: 100%; height: 66px; margin: 6px 0 4px; padding: 0 0 0 .3em; text-align: center; font: 900 40px/1 var(--cond); letter-spacing: .3em; border: 1.5px solid var(--ink); border-radius: 0; background: var(--white); color: var(--ink); -webkit-appearance: none; appearance: none; }
+.exnote { font-size: 12.5px; color: var(--muted); margin: 8px 0; }
+.note { margin: 0 0 10px; padding: 10px 12px; border: 1.5px solid var(--ink); font-size: 13px; font-weight: 700; background: var(--soft); }
+.tabs button { min-height: 44px; }
+.tabs button[aria-current="page"] { color: var(--ink); }
+.tabs.dark button[aria-current="page"] { color: var(--white); }
+.rotate { display: flex; align-items: center; justify-content: center; gap: 10px; color: #cfcfcf; font-size: 12.5px; margin-top: 14px; }
+.rotate i { display: block; width: 84px; height: 4px; background: #3a3a3a; }
+.rotate i b { display: block; height: 100%; background: var(--white); }
+.reward .get { min-height: 44px; }
+.reward .get:disabled { opacity: .35; }
+.reward .progress { grid-column: 1 / -1; }
+.block .btn { margin-top: 10px; min-height: 46px; }
+.toggle { width: 100%; text-align: left; }
+.toggle b { font-size: 14.5px; }
+.toggle small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+.toggle i.on { background: var(--ink); }
+.toggle i.on::after { left: auto; right: 3px; background: var(--white); }
+.plain-link { width: 100%; text-align: left; min-height: 46px; }
+.kept { margin: 0; padding-left: 18px; font-size: 14px; }
+.kept li { margin-bottom: 7px; }
+.row .amt.none { color: var(--muted); font-size: 18px; }
+
+/* counter */
+.counter { color: var(--white); background: var(--night); }
+.counter .screen { overflow-y: auto; }
+.counter-top .cashier { min-height: 44px; }
+.seg button { min-height: 44px; }
+.finder { width: calc(100% - 68px); color: inherit; }
+.finder i { position: absolute; inset: 0; pointer-events: none; }
+.finder.small { aspect-ratio: auto; height: 96px; width: calc(100% - 36px); margin: 0 18px 12px; }
+.finder.small b { font-size: 22px; }
+.finder.small small { margin-top: 4px; }
+.finder.small::before, .finder.small::after, .finder.small i::before, .finder.small i::after { width: 22px; height: 22px; border-width: 3px; }
+.member .cancel { margin-left: 8px; min-height: 44px; padding: 0 10px; border: 1.5px solid var(--black); font: 700 12px/1 var(--sans); }
+.rx { margin: 0 18px 10px; padding: 8px 10px; border: 1px dashed #8a8a8a; display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; align-items: center; }
+.rx .example-tag { color: #e6e6e6; justify-self: start; }
+.rx b { grid-column: 1 / -1; font: 700 13.5px/1.25 var(--mono); color: var(--white); white-space: nowrap; }
+.rx button { grid-row: 1; grid-column: 2; min-height: 44px; padding: 0 10px; border: 1px solid #6b6b6b; font-size: 12px; font-weight: 700; }
+.entries { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px; margin: 0 18px 8px; }
+.entries .entry { margin: 0; display: block; width: 100%; text-align: left; }
+.entry.single { display: block; width: calc(100% - 36px); }
+.entry b { min-width: 0; }
+.keys button { height: 48px; background: #262626; font: 700 19px/1 var(--sans); display: grid; place-items: center; }
+.keys button:active { background: #3a3a3a; }
+.cmsg { margin: 0 18px 10px; padding: 10px 12px; background: var(--white); color: var(--black); font-size: 13.5px; font-weight: 700; }
+.cmsg .btn { margin-top: 10px; min-height: 44px; }
+.cactions { margin: auto 18px 18px; display: grid; gap: 8px; }
+.counter .cactions .btn { margin: 0; width: 100%; }
+.center-wrap { display: grid; align-content: center; padding: 8px 0; }
+.took { font-size: 12.5px; margin-top: 6px !important; }
+.perk .status { margin-bottom: 2px; }
+.pin { display: flex; gap: 14px; justify-content: center; margin: 14px 0 12px; }
+.pin i { width: 16px; height: 16px; border: 2px solid var(--white); border-radius: 50%; display: block; }
+.pin i.on { background: var(--white); }
+.chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 18px 0; }
+.chips button { min-height: 46px; border: 1.5px solid #6b6b6b; font-weight: 700; text-align: center; }
+.chips button[aria-pressed="true"] { background: var(--white); color: var(--black); border-color: var(--white); }
+.fine.mid { text-align: center; }
+
+/* owner console */
+.console { display: grid; grid-template-columns: 186px 1fr; min-height: 600px; }
+.side { background: var(--black); color: var(--white); padding: 16px 0; }
+.side .brand { display: flex; gap: 10px; align-items: center; padding: 0 16px 16px; font: 900 17px/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; }
+.side .brand img { width: 26px; }
+.side button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 0 14px 0 12px; min-height: 46px; font-weight: 700; font-size: 14px; color: #cfcfcf; border-left: 4px solid transparent; }
+.side button[aria-current="page"] { color: var(--white); border-left-color: var(--white); background: #1b1b1b; }
+.side .count { min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center; background: var(--white); color: var(--black); font-size: 12px; }
+.main { min-width: 0; }
+.abtn { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--ink); font-weight: 700; font-size: 13.5px; background: var(--white); }
+.abtn.solid { background: var(--ink); color: var(--white); }
+.import .abtn { margin-left: auto; }
+.upload { display: grid; gap: 10px; }
+.upload .abtn { justify-self: start; text-align: left; padding: 10px 14px; }
+.detail { border: 1.5px solid var(--ink); padding: 14px; margin-bottom: 10px; background: var(--soft); }
+.detail h4 { margin: 0 0 6px; font: 700 15px/1.25 var(--sans); }
+.detail p { margin: 0 0 6px; font-size: 13.5px; }
+.detail .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.exlist { list-style: none; margin: 8px 0 0; padding: 0; }
+.ex { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); }
+.ex:first-child { border-top: 0; }
+.ex-main b { font-size: 14.5px; }
+.ex-main p { margin: 3px 0; font-size: 13.5px; }
+.ex-main small { color: var(--muted); font-size: 12px; }
+.ex .detail { grid-column: 1 / -1; margin: 0; }
+.empty { padding: 18px 14px; color: var(--muted); font-size: 14px; text-align: center; border: 1px dashed #c9c8c2; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px 16px; margin-top: 10px; }
+.stats b { display: block; font: 900 30px/1 var(--cond); }
+.stats small { color: var(--muted); font-size: 12px; }
+.review { min-height: 44px; background: var(--white); }
+.panel > .label { color: var(--muted); }
+.panel p.small { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+
+/* page chrome */
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 24px; margin-bottom: 14px; }
+.top .titles { flex: 1 1 300px; }
+.top h1 { margin-bottom: 0; }
+.roles { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1.5px solid var(--black); background: var(--white); }
+.roles button { min-height: 44px; padding: 0 18px; font-weight: 700; font-size: 14px; text-align: center; }
+.roles button[aria-pressed="true"] { background: var(--black); color: var(--white); }
+.tools { display: flex; gap: 8px; }
+.tools button { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--black); background: var(--white); font-weight: 700; font-size: 14px; }
+.notice { margin-top: 0; }
+.desktop { flex: 1 1 100%; max-width: 980px; }
+body[data-role="owner"] .phone { display: none; }
+body:not([data-role="owner"]) .desktop { display: none; }
+body[data-role="driver"] #driver-device .device-label, body[data-role="counter"] #counter-device .device-label { color: var(--ink); }
+.tryit { margin-top: 34px; background: var(--white); border: 1px solid var(--line); padding: 16px 18px; }
+.tryit h3 { margin: 0; font: 900 24px/1 var(--cond); text-transform: uppercase; letter-spacing: .02em; }
+.tryit ol { margin: 10px 0 0; padding-left: 20px; max-width: 80ch; }
+.tryit li { margin-bottom: 7px; }
+.legend { margin-top: 14px; }
+.sheet-back { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.55); display: grid; align-items: end; }
+.sheet { background: var(--white); padding: 18px 18px 24px; max-height: 88vh; overflow: auto; }
+.sheet .tryit { margin: 0; border: 0; padding: 0; }
+.sheet .acts { display: grid; gap: 8px; margin-top: 14px; }
+.ex-chip { display: none; }
+.sheet.intro h3 { margin: 10px 0 10px; font: 900 32px/1 var(--cond); text-transform: uppercase; letter-spacing: .02em; }
+.sheet.intro p { margin: 0 0 10px; }
+.sheet.intro ul { margin: 0 0 4px; padding-left: 20px; }
+.sheet.intro li { margin-bottom: 6px; }
+
+@media (max-width: 719px) {
+  .page { padding: 0; max-width: none; }
+  .top .titles, .notice, .page > .tryit, .legend, .device-label, .browser-bar, .tools .reset { display: none; }
+  .top { position: sticky; top: 0; z-index: 5; margin: 0; padding: 6px 8px; gap: 6px; align-items: center; flex-wrap: nowrap; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .roles { flex: 1; }
+  .ex-chip { display: inline-block; flex: none; font: 700 9.5px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; border: 1px dashed var(--ink); padding: 5px; color: var(--ink); }
+  .roles button { padding: 0 4px; }
+  .stage { display: block; }
+  .phone { width: 100%; }
+  .phone-frame { height: calc(100vh - 58px); height: calc(100dvh - 58px); border-radius: 0; padding: 0; box-shadow: none; background: transparent; }
+  .phone-screen { border-radius: 0; }
+  body[data-role="driver"] #counter-device, body[data-role="counter"] #driver-device { display: none; }
+  .desktop { max-width: none; }
+  .desktop-frame { border: 0; border-radius: 0; box-shadow: none; }
+  .console { display: block; min-height: calc(100vh - 58px); }
+  .side { display: flex; overflow-x: auto; padding: 0; }
+  .side .brand { display: none; }
+  .side button { width: auto; white-space: nowrap; border-left: 0; border-bottom: 4px solid transparent; padding: 0 14px; }
+  .side button[aria-current="page"] { border-bottom-color: var(--white); }
+  .admin { padding: 16px 14px 28px; }
+  .tabs { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .cactions { margin-bottom: max(18px, env(safe-area-inset-bottom)); }
+  .tiles:has(> :nth-child(4)) { grid-template-columns: 1fr 1fr; }
+}
+/* short phones (an iPhone SE is 667 tall): the cashier's record screen must fit without scrolling */
+@media (max-width: 719px) and (max-height: 720px) {
+  .counter-top { padding-top: 8px; padding-bottom: 8px; margin-bottom: 8px; }
+  .member { margin-bottom: 8px; }
+  .rx { padding: 3px 10px 6px; margin-bottom: 8px; }
+  .keys { margin-bottom: 10px; }
+  .keys button { height: 44px; }
+  .cactions { margin-bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: no-preference) { .rotate i b { transition: width 1s linear; } }
+
+</style>
+</head>
+<body data-role="driver">
+<div class="page">
+
+  <header class="top">
+    <div class="titles">
+      <div class="eyebrow">Clickable prototype · version 1 · made-up data</div>
+      <h1>Archer Rewards</h1>
+    </div>
+    <span class="ex-chip">Example</span>
+    <div class="roles" role="group" aria-label="Which screen to show">
+      <button type="button" data-act="role:driver">Driver</button>
+      <button type="button" data-act="role:counter">Counter</button>
+      <button type="button" data-act="role:owner">Owner</button>
+    </div>
+    <div class="tools">
+      <button type="button" data-act="help">Help</button>
+      <button type="button" class="reset" data-act="reset">Start over</button>
+    </div>
+  </header>
+
+  <div class="notice"><strong>Example only.</strong> Archer Rewards is not a live program. Every person, receipt and number is made up. Nothing is saved or sent: no texts, no real points, and it all clears when the page closes. Rates and rewards are a proposal, not an offer.</div>
+
+  <main class="stage">
+    <section class="phone" id="driver-device" aria-label="Driver's phone">
+      <p class="device-label">Driver's phone</p>
+      <div class="phone-frame"><div class="phone-screen" id="driver"></div></div>
+    </section>
+    <section class="phone" id="counter-device" aria-label="Counter device, used by the cashier">
+      <p class="device-label">Counter device · cashier</p>
+      <div class="phone-frame"><div class="phone-screen counter" id="counter"></div></div>
+    </section>
+    <section class="desktop" id="owner-device" aria-label="Owner console">
+      <p class="device-label">Owner console</p>
+      <div class="desktop-frame">
+        <div class="browser-bar"><i></i><i></i><i></i><span>Archer Rewards · admin</span></div>
+        <div id="owner"></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="tryit" id="tryit">
+    <h3>How to try it</h3>
+    <ol>
+      <li><b>Driver:</b> tap Join and fill in the form, or tap "Example: skip ahead as Alex".</li>
+      <li><b>Counter:</b> sign in with any 4 digits, tap the scan box, then type the receipt number and total shown on the example receipt. Tap Record purchase.</li>
+      <li><b>Counter:</b> if the receipt shows 50 gallons or more, tap Give today's perk. The driver's phone shows the free shower and drink right away.</li>
+      <li><b>Owner:</b> open Morning check and tap the upload button. That skips to the next morning and checks every purchase against the made-up sales report.</li>
+      <li><b>Driver:</b> the points have arrived. Pick a reward to get a code, then on the <b>Counter</b> choose Redeem reward and type the 6 digits.</li>
+      <li>Try a mistake: type a wrong total at the counter, then run the morning check again. It shows up under "Needs a person".</li>
+    </ol>
+  </section>
+
+  <div class="legend">
+    <div><h3>Real</h3>The Archer Travel Center logo, colors and address. The counter timing on the Overview screen counts your real taps.</div>
+    <div><h3>Made up</h3>Every driver, company, receipt, price and number. The sales report is invented inside this page.</div>
+    <div><h3>Proposed, not approved</h3>The free shower and drink with a fill of 50 gallons or more (the fill size is decided, the rest is not). 1 point per gallon. The three rewards and their point costs.</div>
+    <div><h3>Not in this prototype</h3>Real camera scanning (tap the scan box instead), real text messages, prepaid fills, fleet cards, late claims, and anything saved after the page closes.</div>
+  </div>
+</div>
+
+<div class="sheet-back" id="intro" hidden>
+  <div class="sheet intro" role="dialog" aria-modal="true" aria-labelledby="intro-h">
+    <span class="example-tag">Prototype</span>
+    <h3 id="intro-h">Example only</h3>
+    <p>This is a prototype made for Archer Travel Center. Archer Rewards is not a live program.</p>
+    <ul>
+      <li>Every person, receipt and number in it is made up.</li>
+      <li>The points and rewards shown are a proposal, not an offer.</li>
+      <li>Nothing you type is saved or sent.</li>
+    </ul>
+    <div class="acts"><button type="button" class="btn black" data-act="intro-close">Open the example</button></div>
+  </div>
+</div>
+
+<div class="sheet-back" id="help" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="How to try it">
+    <div class="tryit" id="help-body"></div>
+    <p class="how" style="margin-top:12px"><strong>Example only.</strong> Every person, receipt and number is made up. Nothing is saved or sent.</p>
+    <div class="acts">
+      <button type="button" class="btn black" data-act="help-close">Close</button>
+      <button type="button" class="btn ghost" data-act="reset">Start over</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Archer Rewards clickable prototype.
+   Design material, not application code: everything lives in memory, nothing is saved or sent,
+   and every person, receipt and number is made up. Money is whole cents, gallons are whole
+   thousandths of a gallon, points are whole numbers, as in the real design. */
+(function () {
+  "use strict";
+
+  var LOGO_H = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDQwIDIxMCIgd2lkdGg9IjEwNDAiIGhlaWdodD0iMjEwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkFyY2hlciBUcmF2ZWwgQ2VudGVyIOKAlCBtaWxlIGNvbG9yIHByaW1hcnkiPgogIDx0aXRsZT5BcmNoZXIgVHJhdmVsIENlbnRlciDigJQgbWlsZSBjb2xvciBwcmltYXJ5PC90aXRsZT4KICA8cGF0aCBmaWxsPSIjMDAwMDAwIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0gMCAwIEwgMTA0MCAwIEwgOTUxIDIxMCBMIDI4IDIxMCBDIDEyIDIxMCAwIDE5OCAwIDE4MyBaIi8+CiAgPHBhdGggZmlsbD0iI0RBMjkxQyIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNIDIzIDE4NCBMIDExOSAyNCBMIDE3MiAyNCBMIDI1MSAxODQgTCAyMDQgMTg0IEwgMTg3IDE0NyBMIDk0IDE0NyBMIDcxIDE4NCBaIE0gMTIxIDEwMSBMIDE0MiA2MSBMIDE2MiAxMDEgWiIvPgogIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTSA0NCAxNzEgQyA4MCAxMzQgMTE5IDExMyAxNjYgMTA4IEwgMTYyIDg4IEwgMjAzIDExMSBMIDE2OSAxMzggTCAxNjkgMTI0IEMgMTI1IDEyNyA4MSAxNDQgNDQgMTcxIFogTSAyNTMgMTE0IEwgMjk0LjkyMyAyNCBMIDMzMi4xODggMjQgTCAzNzQuMTEyIDExNCBMIDM0My44MzQgMTE0IEwgMzM0LjUxOCA5Mi40IEwgMjkyLjU5NCA5Mi40IEwgMjgzLjI3OCAxMTQgWiBNIDMwMC43NDYgNzQuNCBMIDMyNi4zNjYgNzQuNCBMIDMxMy41NTYgNDQuNyBaIE0gMzgzLjQyOCAyNCBMIDQ1Ni43OTQgMjQgQyA0ODIuNDE0IDI0IDQ5NS4yMjQgMzMuOSA0OTUuMjI0IDUzLjcgQyA0OTUuMjI0IDY5LjkgNDg0Ljc0MyA3OC45IDQ2OC40MzkgODEuNiBMIDQ5Ny41NTMgMTE0IEwgNDYyLjYxNyAxMTQgTCA0MzQuNjY4IDgzLjQgTCA0MTIuNTQyIDgzLjQgTCA0MTIuNTQyIDExNCBMIDM4My40MjggMTE0IFogTSA0MTIuNTQyIDQyLjkgTCA0MTIuNTQyIDY0LjUgTCA0NTAuOTcxIDY0LjUgQyA0NjEuNDUyIDY0LjUgNDY2LjExIDYwLjkgNDY2LjExIDUzLjcgQyA0NjYuMTEgNDYuNSA0NjEuNDUyIDQyLjkgNDUwLjk3MSA0Mi45IFogTSA1NDguNzkyIDI0IEwgNjE4LjY2NSAyNCBMIDYxOC42NjUgNDQuNyBMIDU1Mi4yODYgNDQuNyBDIDU0MC42NDEgNDQuNyA1MzUuOTgyIDQ4LjMgNTM1Ljk4MiA1Ny4zIEwgNTM1Ljk4MiA4MC43IEMgNTM1Ljk4MiA4OS43IDU0MC42NDEgOTMuMyA1NTIuMjg2IDkzLjMgTCA2MTguNjY1IDkzLjMgTCA2MTguNjY1IDExNCBMIDU0OC43OTIgMTE0IEMgNTE5LjY3OSAxMTQgNTA2Ljg2OSAxMDQuMSA1MDYuODY5IDgxLjYgTCA1MDYuODY5IDU2LjQgQyA1MDYuODY5IDMzLjkgNTE5LjY3OSAyNCA1NDguNzkyIDI0IFogTSA2MjcuOTgxIDI0IEwgNjU3LjA5NCAyNCBMIDY1Ny4wOTQgNTcuMyBMIDcxNC4xNTcgNTcuMyBMIDcxNC4xNTcgMjQgTCA3NDMuMjcgMjQgTCA3NDMuMjcgMTE0IEwgNzE0LjE1NyAxMTQgTCA3MTQuMTU3IDc4IEwgNjU3LjA5NCA3OCBMIDY1Ny4wOTQgMTE0IEwgNjI3Ljk4MSAxMTQgWiBNIDc1Mi41ODYgMjQgTCA4NTguNTU5IDI0IEwgODU4LjU1OSA0My44IEwgNzgxLjcgNDMuOCBMIDc4MS43IDU5LjEgTCA4NDkuMjQzIDU5LjEgTCA4NDkuMjQzIDc4IEwgNzgxLjcgNzggTCA3ODEuNyA5NC4yIEwgODU4LjU1OSA5NC4yIEwgODU4LjU1OSAxMTQgTCA3NTIuNTg2IDExNCBaIE0gODY3Ljg3NSAyNCBMIDk0MS4yNDEgMjQgQyA5NjYuODYxIDI0IDk3OS42NzEgMzMuOSA5NzkuNjcxIDUzLjcgQyA5NzkuNjcxIDY5LjkgOTY5LjE5IDc4LjkgOTUyLjg4NyA4MS42IEwgOTgyIDExNCBMIDk0Ny4wNjQgMTE0IEwgOTE5LjExNSA4My40IEwgODk2Ljk4OSA4My40IEwgODk2Ljk4OSAxMTQgTCA4NjcuODc1IDExNCBaIE0gODk2Ljk4OSA0Mi45IEwgODk2Ljk4OSA2NC41IEwgOTM1LjQxOSA2NC41IEMgOTQ1Ljg5OSA2NC41IDk1MC41NTggNjAuOSA5NTAuNTU4IDUzLjcgQyA5NTAuNTU4IDQ2LjUgOTQ1Ljg5OSA0Mi45IDkzNS40MTkgNDIuOSBaIi8+CiAgPHBhdGggZmlsbD0iIzAwN0U0MyIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNIDI1MCAxMjcgTCA5NjggMTI3IEwgOTQyIDE4NCBMIDI3NCAxODQgWiIvPgogIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTSAyODggMTM5IEwgMzMyLjkyMiAxMzkgTCAzMzIuOTIyIDE0Ni4zNiBMIDMxNi4xMzMgMTQ2LjM2IEwgMzE2LjEzMyAxNzEgTCAzMDQuNzg5IDE3MSBMIDMwNC43ODkgMTQ2LjM2IEwgMjg4IDE0Ni4zNiBaIE0gMzQwLjE4MiAxMzkgTCAzNjguNzY5IDEzOSBDIDM3OC43NTEgMTM5IDM4My43NDMgMTQyLjUyIDM4My43NDMgMTQ5LjU2IEMgMzgzLjc0MyAxNTUuMzIgMzc5LjY1OSAxNTguNTIgMzczLjMwNiAxNTkuNDggTCAzODQuNjUgMTcxIEwgMzcxLjAzOCAxNzEgTCAzNjAuMTQ3IDE2MC4xMiBMIDM1MS41MjYgMTYwLjEyIEwgMzUxLjUyNiAxNzEgTCAzNDAuMTgyIDE3MSBaIE0gMzUxLjUyNiAxNDUuNzIgTCAzNTEuNTI2IDE1My40IEwgMzY2LjUgMTUzLjQgQyAzNzAuNTg0IDE1My40IDM3Mi4zOTkgMTUyLjEyIDM3Mi4zOTkgMTQ5LjU2IEMgMzcyLjM5OSAxNDcgMzcwLjU4NCAxNDUuNzIgMzY2LjUgMTQ1LjcyIFogTSAzOTEuOTEgMTcxIEwgNDA4LjI0NiAxMzkgTCA0MjIuNzY2IDEzOSBMIDQzOS4xMDEgMTcxIEwgNDI3LjMwMyAxNzEgTCA0MjMuNjczIDE2My4zMiBMIDQwNy4zMzggMTYzLjMyIEwgNDAzLjcwOCAxNzEgWiBNIDQxMC41MTQgMTU2LjkyIEwgNDIwLjQ5NyAxNTYuOTIgTCA0MTUuNTA2IDE0Ni4zNiBaIE0gNDQ2LjM2MSAxMzkgTCA0NTguNjEzIDEzOSBMIDQ2OS45NTcgMTYyLjA0IEwgNDgxLjMwMSAxMzkgTCA0OTMuNTUyIDEzOSBMIDQ3Ny4yMTcgMTcxIEwgNDYyLjY5NyAxNzEgWiBNIDUwMC44MTIgMTM5IEwgNTQyLjEwNCAxMzkgTCA1NDIuMTA0IDE0Ni4wNCBMIDUxMi4xNTYgMTQ2LjA0IEwgNTEyLjE1NiAxNTEuNDggTCA1MzguNDc0IDE1MS40OCBMIDUzOC40NzQgMTU4LjIgTCA1MTIuMTU2IDE1OC4yIEwgNTEyLjE1NiAxNjMuOTYgTCA1NDIuMTA0IDE2My45NiBMIDU0Mi4xMDQgMTcxIEwgNTAwLjgxMiAxNzEgWiBNIDU0OS4zNjQgMTM5IEwgNTYwLjcwOCAxMzkgTCA1NjAuNzA4IDE2My42NCBMIDU4OC44NDEgMTYzLjY0IEwgNTg4Ljg0MSAxNzEgTCA1NDkuMzY0IDE3MSBaIE0gNjM0LjY3MSAxMzkgTCA2NjEuODk2IDEzOSBMIDY2MS44OTYgMTQ2LjM2IEwgNjM2LjAzMiAxNDYuMzYgQyA2MzEuNDk0IDE0Ni4zNiA2MjkuNjc5IDE0Ny42NCA2MjkuNjc5IDE1MC44NCBMIDYyOS42NzkgMTU5LjE2IEMgNjI5LjY3OSAxNjIuMzYgNjMxLjQ5NCAxNjMuNjQgNjM2LjAzMiAxNjMuNjQgTCA2NjEuODk2IDE2My42NCBMIDY2MS44OTYgMTcxIEwgNjM0LjY3MSAxNzEgQyA2MjMuMzI3IDE3MSA2MTguMzM1IDE2Ny40OCA2MTguMzM1IDE1OS40OCBMIDYxOC4zMzUgMTUwLjUyIEMgNjE4LjMzNSAxNDIuNTIgNjIzLjMyNyAxMzkgNjM0LjY3MSAxMzkgWiBNIDY2OS4xNTYgMTM5IEwgNzEwLjQ0OCAxMzkgTCA3MTAuNDQ4IDE0Ni4wNCBMIDY4MC41IDE0Ni4wNCBMIDY4MC41IDE1MS40OCBMIDcwNi44MTggMTUxLjQ4IEwgNzA2LjgxOCAxNTguMiBMIDY4MC41IDE1OC4yIEwgNjgwLjUgMTYzLjk2IEwgNzEwLjQ0OCAxNjMuOTYgTCA3MTAuNDQ4IDE3MSBMIDY2OS4xNTYgMTcxIFogTSA3MTcuNzA4IDEzOSBMIDcyOC41OTggMTM5IEwgNzUyLjE5NCAxNTguNTIgTCA3NTIuMTk0IDEzOSBMIDc2My41MzggMTM5IEwgNzYzLjUzOCAxNzEgTCA3NTIuNjQ3IDE3MSBMIDcyOS4wNTIgMTUxLjQ4IEwgNzI5LjA1MiAxNzEgTCA3MTcuNzA4IDE3MSBaIE0gNzcwLjc5OCAxMzkgTCA4MTUuNzIgMTM5IEwgODE1LjcyIDE0Ni4zNiBMIDc5OC45MzEgMTQ2LjM2IEwgNzk4LjkzMSAxNzEgTCA3ODcuNTg3IDE3MSBMIDc4Ny41ODcgMTQ2LjM2IEwgNzcwLjc5OCAxNDYuMzYgWiBNIDgyMi45OCAxMzkgTCA4NjQuMjcyIDEzOSBMIDg2NC4yNzIgMTQ2LjA0IEwgODM0LjMyNCAxNDYuMDQgTCA4MzQuMzI0IDE1MS40OCBMIDg2MC42NDIgMTUxLjQ4IEwgODYwLjY0MiAxNTguMiBMIDgzNC4zMjQgMTU4LjIgTCA4MzQuMzI0IDE2My45NiBMIDg2NC4yNzIgMTYzLjk2IEwgODY0LjI3MiAxNzEgTCA4MjIuOTggMTcxIFogTSA4NzEuNTMyIDEzOSBMIDkwMC4xMTggMTM5IEMgOTEwLjEwMSAxMzkgOTE1LjA5MiAxNDIuNTIgOTE1LjA5MiAxNDkuNTYgQyA5MTUuMDkyIDE1NS4zMiA5MTEuMDA5IDE1OC41MiA5MDQuNjU2IDE1OS40OCBMIDkxNiAxNzEgTCA5MDIuMzg3IDE3MSBMIDg5MS40OTcgMTYwLjEyIEwgODgyLjg3NiAxNjAuMTIgTCA4ODIuODc2IDE3MSBMIDg3MS41MzIgMTcxIFogTSA4ODIuODc2IDE0NS43MiBMIDg4Mi44NzYgMTUzLjQgTCA4OTcuODUgMTUzLjQgQyA5MDEuOTM0IDE1My40IDkwMy43NDkgMTUyLjEyIDkwMy43NDkgMTQ5LjU2IEMgOTAzLjc0OSAxNDcgOTAxLjkzNCAxNDUuNzIgODk3Ljg1IDE0NS43MiBaIi8+Cjwvc3ZnPgo=", LOGO_A = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjEgMjE1IiB3aWR0aD0iMjYxIiBoZWlnaHQ9IjIxNSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBcmNoZXIgVHJhdmVsIENlbnRlciDigJQgbWlsZSBjb2xvciBpY29uIj4KICA8dGl0bGU+QXJjaGVyIFRyYXZlbCBDZW50ZXIg4oCUIG1pbGUgY29sb3IgaWNvbjwvdGl0bGU+CiAgPHBhdGggZmlsbD0iI0RBMjkxQyIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNIDI4IDE5MSBMIDEyNCAzMSBMIDE3NyAzMSBMIDI1NiAxOTEgTCAyMDkgMTkxIEwgMTkyIDE1NCBMIDk5IDE1NCBMIDc2IDE5MSBaIE0gMTI2IDEwOCBMIDE0NyA2OCBMIDE2NyAxMDggWiIvPgogIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTSA0OSAxNzggQyA4NSAxNDEgMTI0IDEyMCAxNzEgMTE1IEwgMTY3IDk1IEwgMjA4IDExOCBMIDE3NCAxNDUgTCAxNzQgMTMxIEMgMTMwIDEzNCA4NiAxNTEgNDkgMTc4IFoiLz4KPC9zdmc+Cg==";
+  var PRICE = 470;              // made-up pump price, cents per gallon
+  var PERK_MIN = 50000;         // 50 gallons, in thousandths of a gallon (decision D-21)
+  var PERK_DAYS = 7;            // the shower credit lasts 7 days
+  var CODE_MS = 10 * 60 * 1000; // a reward code lasts 10 minutes
+  var PER_DAY = 40;             // made-up sales in one day's sales report
+  var REWARDS = [
+    { id: "drink", name: "Coffee or fountain drink", cost: 50 },
+    { id: "shower", name: "Shower", cost: 100 },
+    { id: "five", name: "$5 off in the store", cost: 100, note: "Not on tobacco." }
+  ];
+  var FILLS = [118400, 38200, 62700, 84900, 51300, 140200, 27500, 96000];
+  var EXAMPLE = { first: "Alex", last: "Rivera", company: "Rivera Trucking", phone: "6615550142" };
+  var BASE_DRIVERS = [
+    ["Sam Okafor", "Joined in October", "Blue Mesa Freight", "(661) 555-0117", "9 fills", "702 gal", true],
+    ["Dana Whitley", "Joined in October", "Blue Mesa Freight", "(760) 555-0163", "6 fills", "455 gal", true],
+    ["Luis Mendoza", "Joined in November", "Kestrel Bulk Transport", "(559) 555-0108", "4 fills", "391 gal", false],
+    ["Pat Nguyen", "Joined last week", "Owner-operator", "(909) 555-0175", "2 fills", "96 gal", true]
+  ];
+  var ICON = {
+    check: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2.2 6.4l2.6 2.5 5-5.6"/></svg>',
+    clock: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="6" r="4.6"/><path d="M6 3.4V6l1.8 1.2"/></svg>',
+    big: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" aria-hidden="true"><path d="M4.5 12.8l5 4.8 10-11"/></svg>'
+  };
+  var TABS = [
+    ["home", "Home", '<path d="M3 9.5 10 3l7 6.5V17h-4.5v-4.5h-5V17H3z"/>'],
+    ["rewards", "Rewards", '<path d="M3 8h14v9H3zM2 5h16v3H2zM10 5v12M10 5c-1-3-5-3-4 0M10 5c1-3 5-3 4 0"/>'],
+    ["card", "Card", '<path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h2v2h-2zM15 15h2v2h-2z"/>'],
+    ["activity", "Activity", '<path d="M3 5h14M3 10h14M3 15h9"/>'],
+    ["account", "Account", '<circle cx="10" cy="7" r="3.2"/><path d="M3.5 17c.8-3.4 3.2-5 6.5-5s5.7 1.6 6.5 5"/>']
+  ];
+  var S, lastWindow = Math.floor(Date.now() / 30000), focusBad = false;
+
+  function fresh(role) {
+    return {
+      role: role || "driver", day: 0, seq: 1, member: null, signedIn: false,
+      form: { first: "", last: "", company: "", phone: "", agree: false, offers: false, code: "", loginPhone: "" },
+      errors: {},
+      d: { view: "landing", verifyFor: "join", pending: null, resendAt: 0, note: "", doc: "terms", docBack: "join" },
+      c: { view: "pin", cashier: "Cashier 1", pin: "", tab: "record", field: "no", no: "", total: "", skip: 0, startedAt: 0, msg: "", noMember: false, claimId: null, perkGiven: false, digits: "", redemptionId: null },
+      o: { view: "overview", open: null, driverOpen: false },
+      claims: [], perks: [], redemptions: [], ledger: [], exceptions: [], timings: [], uploads: []
+    };
+  }
+
+  /* ---------- small helpers ---------- */
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]; }); }
+  function money(cents) { var r = cents % 100; return "$" + Math.floor(cents / 100).toLocaleString("en-US") + "." + (r < 10 ? "0" : "") + r; }
+  function gal(mgal) { return (mgal / 1000).toFixed(1); }
+  function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+  function clock(t) { var d = new Date(t), h = d.getHours(), m = d.getMinutes(); return ((h % 12) || 12) + ":" + (m < 10 ? "0" : "") + m + " " + (h < 12 ? "AM" : "PM"); }
+  function dayWord(day) { var n = S.day - day; return n === 0 ? "today" : n === 1 ? "yesterday" : n + " days ago"; }
+  function when(day, t) { return dayWord(day) + ", " + clock(t); }
+  function mmss(ms) { var s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); s = s % 60; return m + ":" + (s < 10 ? "0" : "") + s; }
+  function phoneDigits(v) { var d = String(v).replace(/\D/g, ""); if (d.length === 11 && d.charAt(0) === "1") d = d.slice(1); return d; }
+  function phoneFmt(d) { return "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6); }
+  function parseCents(text) {
+    var m = /^(\d{1,5})(?:\.(\d{1,2}))?$/.exec(text);
+    if (!m) return null;
+    var c = m[2] || "";
+    while (c.length < 2) c += "0";
+    return parseInt(m[1], 10) * 100 + parseInt(c, 10);
+  }
+  function st(kind, text) { return '<span class="status ' + kind + '">' + (kind === "ok" ? ICON.check : kind === "wait" ? ICON.clock : "") + esc(text) + "</span>"; }
+  function reward(id) { return REWARDS.filter(function (r) { return r.id === id; })[0]; }
+  function byId(list, id) { return list.filter(function (x) { return x.id === id; })[0] || null; }
+
+  /* ---------- the made-up register: what the daily sales report will say ---------- */
+  function receipt(day, i) {
+    var n = (8213 + day * PER_DAY + i) % 10000, mgal = FILLS[(i + day * 3) % FILLS.length];
+    return { no: ("000" + n).slice(-4), mgal: mgal, totalCents: mgal * PRICE / 1000 };
+  }
+  function register(day) { var out = {}; for (var i = 0; i < PER_DAY; i++) { var r = receipt(day, i); out[r.no] = r; } return out; }
+  function claimedToday(no) { return S.claims.some(function (c) { return c.day === S.day && c.no === no && c.status !== "REJECTED"; }); }
+  function receiptInHand() {
+    var free = [];
+    for (var i = 0; i < PER_DAY; i++) { var r = receipt(S.day, i); if (!claimedToday(r.no)) free.push(r); }
+    return free.length ? free[S.c.skip % free.length] : receipt(S.day, 0);
+  }
+
+  /* ---------- points: an append-only list, the balance is its sum ---------- */
+  function post(type, pts, label) { S.ledger.push({ type: type, pts: pts, label: label, day: S.day, t: Date.now() }); }
+  function available() { return S.ledger.reduce(function (sum, e) { return sum + e.pts; }, 0); }
+  function openRedemption() { return S.redemptions.filter(function (r) { return r.status === "open"; })[0] || null; }
+  function perkOn(day) { return S.perks.filter(function (p) { return p.day === day; })[0] || null; }
+  function activePerk() { var p = S.perks[S.perks.length - 1]; return p && S.day - p.day < PERK_DAYS ? p : null; }
+  function openExceptions() { return S.exceptions.filter(function (x) { return x.status === "open"; }); }
+  function median(list) { var a = list.slice().sort(function (x, y) { return x - y; }); return a.length ? a[Math.floor((a.length - 1) / 2)] : 0; }
+
+  function makeMember(f, signedIn) {
+    S.member = { first: f.first.trim(), last: f.last.trim(), company: f.company.trim(), phone: phoneDigits(f.phone), offers: !!f.offers, offersDay: S.day, offersAt: Date.now(), joinedDay: S.day, joinedAt: Date.now(), code: "ATC-4F7K-2291" };
+    S.signedIn = signedIn;
+  }
+  function verifyClaim(c, sale) {
+    c.status = "VERIFIED"; c.mgal = sale.mgal; c.points = Math.floor(sale.mgal / 1000);
+    post("EARN", c.points, "Diesel, " + gal(sale.mgal) + " gallons");
+  }
+
+  /* ================= driver app ================= */
+  function tabs(on, dark) {
+    return '<nav class="tabs' + (dark ? " dark" : "") + '" aria-label="App sections">' + TABS.map(function (t) {
+      var icon = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + t[2] + "</svg>";
+      var cur = t[0] === on ? ' aria-current="page"' : "";
+      if (t[0] === "card") return '<button type="button" class="card-tab" data-act="d-go:card"' + cur + "><b>" + icon + "</b><em>" + t[1] + "</em></button>";
+      return '<button type="button" class="' + (t[0] === on ? "on" : "") + '" data-act="d-go:' + t[0] + '"' + cur + ">" + icon + t[1] + "</button>";
+    }).join("") + "</nav>";
+  }
+  function appTop() { return '<div class="app-top"><img src="' + LOGO_A + '" alt=""><span class="name">Archer Rewards</span><span class="hi">Hi, ' + esc(S.member.first) + "</span></div>"; }
+  function miniTop(back) { return '<div class="mini-top"><button type="button" data-act="d-go:' + back + '">‹ Back</button><img src="' + LOGO_A + '" alt=""></div>'; }
+  function field(name, label, attrs) {
+    var e = S.errors[name];
+    return '<label class="field' + (e ? " bad" : "") + '"><span>' + label + '</span><input name="' + name + '" value="' + esc(S.form[name]) + '" ' + (attrs || "") + (e ? ' aria-invalid="true"' : "") + ">" + (e ? '<div class="err">' + esc(e) + "</div>" : "") + "</label>";
+  }
+  // A stand-in code: it looks like a QR code and encodes nothing.
+  function qr(seed) {
+    var n = 25, out = "";
+    function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    function inFinder(x, y) { return (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9); }
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (!inFinder(x, y) && rnd() > 0.52) out += '<rect x="' + x + '" y="' + y + '" width="1.02" height="1.02"/>';
+    [[0, 0], [n - 7, 0], [0, n - 7]].forEach(function (p) {
+      out += '<path fill-rule="evenodd" d="M' + p[0] + " " + p[1] + "h7v7h-7zM" + (p[0] + 1) + " " + (p[1] + 1) + 'v5h5v-5z"/><rect x="' + (p[0] + 2) + '" y="' + (p[1] + 2) + '" width="3" height="3"/>';
+    });
+    return '<svg viewBox="0 0 ' + n + " " + n + '" role="img" aria-label="Example code, not scannable" fill="#000" shape-rendering="crispEdges">' + out + "</svg>";
+  }
+
+  function driverHTML() {
+    var v = S.d.view, m = S.member, f = S.form, pts, html;
+    if (!S.signedIn && ["landing", "join", "login", "verify", "doc"].indexOf(v) === -1) v = S.d.view = "landing";
+
+    if (v === "landing") return '<div class="screen">' +
+      '<div class="join-hero"><img src="' + LOGO_H + '" alt="Archer Travel Center"></div>' +
+      '<div class="pad body grow"><h2 class="h-big">Archer Rewards</h2><p class="sub">Fuel up at Archer Travel Center and get more for every gallon.</p>' +
+      '<div class="section-title"><span class="label">What you get</span><span class="example-tag">Proposed</span></div>' +
+      '<ul class="gets"><li>' + ICON.check + "<span><b>A free shower and a drink</b> the same day, when you fill 50 gallons or more.</span></li>" +
+      "<li>" + ICON.check + "<span><b>1 point for every gallon</b> of diesel or DEF.</span></li>" +
+      "<li>" + ICON.check + "<span><b>Points turn into</b> coffee, showers and money off in the store.</span></li></ul>" +
+      '<p class="how">Show your card when you pay. Archer checks each purchase against the daily sales report, and your points show up the next morning.</p></div>' +
+      '<div class="pad actions"><button type="button" class="btn red" data-act="d-go:join">Join</button><button type="button" class="btn ghost" data-act="d-go:login">Log in</button>' +
+      '<button type="button" class="helper" data-act="try-alex">Example: skip ahead as Alex</button><div class="address">16660 Sierra Hwy · Mojave</div></div></div>';
+
+    if (v === "join") return '<form class="screen join" data-form="join" novalidate>' + miniTop("landing") +
+      '<div class="pad body grow" style="padding-top:0"><h2>Join Archer Rewards</h2><p>It takes about a minute.</p>' +
+      '<div class="two">' + field("first", "First name", 'autocomplete="given-name"') + field("last", "Last name", 'autocomplete="family-name"') + "</div>" +
+      field("company", "Company you drive for", 'autocomplete="organization"') +
+      '<button type="button" class="chip" data-act="owner-op">I am an owner-operator</button>' +
+      field("phone", "Mobile number", 'type="tel" inputmode="tel" autocomplete="tel"') +
+      '<label class="check"><input type="checkbox" name="agree"' + (f.agree ? " checked" : "") + "><span>I am 18 or older and I agree to the terms and the privacy notice.</span></label>" +
+      (S.errors.agree ? '<div class="err">' + esc(S.errors.agree) + "</div>" : "") +
+      '<label class="check"><input type="checkbox" name="offers"' + (f.offers ? " checked" : "") + "><span>Text me offers from Archer. Optional.</span></label>" +
+      '<div class="links"><button type="button" data-act="doc:terms">Read the terms</button><button type="button" data-act="doc:privacy">Read the privacy notice</button><button type="button" data-act="d-go:login">Already a member? Log in</button></div>' +
+      '<button type="button" class="helper" data-act="fill-example">Example: fill it in for me</button></div>' +
+      '<div class="pad actions"><button type="submit" class="btn red">Text me a code</button></div></form>';
+
+    if (v === "login") return '<form class="screen join" data-form="login" novalidate>' + miniTop("landing") +
+      '<div class="pad body grow" style="padding-top:0"><h2>Log in</h2><p>Enter the mobile number you joined with.</p>' +
+      field("loginPhone", "Mobile number", 'type="tel" inputmode="tel" autocomplete="tel"') +
+      '<div class="links"><button type="button" data-act="d-go:join">New here? Join</button></div></div>' +
+      '<div class="pad actions"><button type="submit" class="btn red">Text me a code</button></div></form>';
+
+    if (v === "verify") {
+      var to = S.d.verifyFor === "join" ? S.d.pending.phone : f.loginPhone;
+      return '<form class="screen join" data-form="code" novalidate>' + miniTop(S.d.verifyFor === "join" ? "join" : "login") +
+        '<div class="pad body grow" style="padding-top:0"><h2>Check your texts</h2><p>Enter the 6-digit code sent to ' + esc(phoneFmt(phoneDigits(to))) + ".</p>" +
+        (S.d.note ? '<div class="note">' + esc(S.d.note) + "</div>" : "") +
+        '<label class="field' + (S.errors.code ? " bad" : "") + '"><span>Code</span><input class="code-input" name="code" value="' + esc(f.code) + '" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>' +
+        (S.errors.code ? '<div class="err">' + esc(S.errors.code) + "</div>" : "") +
+        '<p class="exnote"><span class="example-tag">Example</span> No text is sent. Any 6 digits work.</p>' +
+        '<div class="links"><button type="button" data-act="resend" data-resend disabled>Send a new code</button></div></div>' +
+        '<div class="pad actions"><button type="submit" class="btn red">Confirm</button></div></form>';
+    }
+
+    if (v === "doc") return '<div class="screen join">' + miniTop(S.d.docBack) +
+      '<div class="pad body grow" style="padding-top:0"><h2>' + (S.d.doc === "terms" ? "Terms" : "Privacy notice") + "</h2>" +
+      '<div class="note">Not written yet. A lawyer writes this before the first real signup.</div>' +
+      "<p>It will say, in plain words, what you get, what Archer keeps about you, what each detail is used for, and how to leave.</p></div></div>";
+
+    pts = available();
+
+    if (v === "home") {
+      var perk = activePerk(), waiting = S.claims.filter(function (c) { return c.status === "RECORDED"; }),
+        review = S.claims.filter(function (c) { return c.status === "REVIEW"; }),
+        last = S.claims.filter(function (c) { return c.status === "VERIFIED"; }).pop(),
+        can = REWARDS.filter(function (r) { return pts >= r.cost; }), open = openRedemption();
+      html = "";
+      if (S.d.note) html += '<div class="note">' + esc(S.d.note) + "</div>";
+      if (perk && perk.day === S.day) html += '<div class="block ok-line">' + st("ok", "Yours today") + "<h4>Free shower and a coffee or fountain drink</h4><p>For filling 50 gallons or more. The shower is good for 7 days.</p></div>";
+      else if (perk) html += '<div class="block ok-line">' + st("ok", "Shower credit") + "<h4>Free shower</h4><p>Good for " + plural(PERK_DAYS - (S.day - perk.day), "more day") + ". From your fill of 50 gallons or more.</p></div>";
+      if (open) html += '<div class="block">' + st("wait", "Code open") + "<h4>" + esc(open.name) + '</h4><p>Show the code to the cashier before it runs out.</p><button type="button" class="btn black" data-act="d-go:redeem">Show the code</button></div>';
+      if (waiting.length) html += '<div class="block">' + st("wait", "Confirming") + "<h4>" + plural(waiting.length, "purchase") + " · " + esc(when(waiting[waiting.length - 1].day, waiting[waiting.length - 1].t)) + "</h4><p>Receipt total " + money(waiting[waiting.length - 1].totalCents) + ". We confirm every purchase with the station's daily sales report. Points usually show up the next morning.</p></div>";
+      if (review.length) html += '<div class="block">' + st("flag", "Being checked") + "<h4>" + plural(review.length, "purchase") + " did not match yet</h4><p>Staff are looking at it. You do not need to do anything.</p></div>";
+      if (last) html += '<div class="block ok-line">' + st("ok", "Confirmed") + "<h4>+" + last.points + " points</h4><p>Diesel, " + gal(last.mgal) + " gallons, " + esc(dayWord(last.day)) + ".</p></div>";
+      if (!S.claims.length && !perk) html += '<div class="block"><h4 style="margin-top:0">Show your card at the counter</h4><p>On your next fill-up, open your card and show it when you pay.</p><button type="button" class="btn black" data-act="d-go:card">Show my card</button></div>';
+      if (can.length) {
+        html += '<div class="block"><div class="section-title"><span class="label">You can get</span><span class="example-tag">Proposed</span></div>' + can.map(function (r) {
+          return '<div class="reward"><b>' + esc(r.name) + "</b><small>" + r.cost + ' points</small><button type="button" class="get" data-act="get:' + r.id + '">Get</button></div>';
+        }).join("") + "</div>";
+      } else {
+        html += '<div class="block"><div class="section-title"><span class="label">Next reward</span><span class="example-tag">Proposed</span></div><h4 style="margin-top:0">' + esc(REWARDS[0].name) + "</h4><p>" + pts + " of " + REWARDS[0].cost + ' points</p><div class="progress"><i style="width:' + Math.min(100, Math.round(pts * 100 / REWARDS[0].cost)) + '%"></i></div></div>';
+      }
+      return '<div class="screen">' + appTop() + '<div class="points"><div class="label">Available points</div><div class="big">' + pts + '</div><div class="bar"></div></div>' +
+        '<div class="pad body grow" style="padding-top:4px">' + html + "</div>" + tabs("home") + "</div>";
+    }
+
+    if (v === "card") {
+      var w = Math.floor(Date.now() / 30000);
+      return '<div class="screen card-screen">' + appTop() +
+        '<div class="body grow"><div class="card-face"><div class="qr">' + qr((w % 100000) * 7 + 13) + '</div><div class="who-name">' + esc(m.first) + '</div><div class="code">' + esc(m.code) + "</div></div>" +
+        '<div class="rotate"><span>New code in <span data-window>0:30</span></span><i><b data-window-bar style="width:100%"></b></i></div>' +
+        '<p class="tip">Show this when you pay. Turn your screen brightness up. It works without signal.</p></div>' + tabs("card", true) + "</div>";
+    }
+
+    if (v === "rewards") {
+      var op = openRedemption();
+      return '<div class="screen">' + appTop() + '<div class="pad body grow">' +
+        (S.d.note ? '<div class="note">' + esc(S.d.note) + "</div>" : "") +
+        '<div class="section-title"><span class="label">Rewards · you have ' + plural(pts, "point") + '</span><span class="example-tag">Proposed</span></div>' +
+        (op ? '<div class="block">' + st("wait", "Code open") + "<h4>" + esc(op.name) + '</h4><p>One code at a time.</p><button type="button" class="btn black" data-act="d-go:redeem">Show the code</button></div>' : "") +
+        '<div class="block">' + REWARDS.map(function (r) {
+          var ok = pts >= r.cost && !op;
+          return '<div class="reward"><b>' + esc(r.name) + "</b><small>" + r.cost + " points" + (r.note ? " · " + esc(r.note) : "") + '</small><button type="button" class="get" data-act="get:' + r.id + '"' + (ok ? "" : " disabled") + ">Get</button>" +
+            (pts < r.cost ? '<div class="progress"><i style="width:' + Math.round(pts * 100 / r.cost) + '%"></i></div>' : "") + "</div>";
+        }).join("") + "</div>" +
+        '<div class="block ok-line"><h4 style="margin-top:0">Same day, no points needed</h4><p>Fill 50 gallons or more and the cashier gives you a free shower and a coffee or fountain drink.</p></div>' +
+        '<p class="how">Points have no cash value.</p></div>' + tabs("rewards") + "</div>";
+    }
+
+    if (v === "redeem") {
+      var r = openRedemption();
+      if (!r) { S.d.view = "rewards"; return driverHTML(); }
+      return '<div class="screen">' + appTop() + '<div class="pad body grow redeem"><div class="label">Show this to the cashier</div><h2>' + esc(r.name) + "</h2>" +
+        '<div class="qr">' + qr(parseInt(r.code, 10)) + '</div><div class="digits">' + r.code.slice(0, 3) + " " + r.code.slice(3) + "</div>" +
+        '<div class="left">' + ICON.clock + '<span><span data-left="' + r.expiresAt + '">' + mmss(r.expiresAt - Date.now()) + "</span> left</span></div>" +
+        '<p class="how">Good for one use. If it runs out, your ' + r.cost + ' points come back.</p><button type="button" class="btn ghost" style="margin-top:12px" data-act="cancel-redeem">Cancel and keep my points</button></div>' + tabs("rewards") + "</div>";
+    }
+
+    if (v === "activity") {
+      var items = [];
+      S.claims.forEach(function (c) {
+        var head = c.status === "VERIFIED" ? "Diesel, " + gal(c.mgal) + " gallons" : "Fuel purchase",
+          amt = c.status === "VERIFIED" ? '<span class="amt">+' + c.points + "</span>" : '<span class="amt none">' + money(c.totalCents) + "</span>",
+          tag = c.status === "RECORDED" ? st("wait", "Confirming") : c.status === "VERIFIED" ? st("ok", "Confirmed") : c.status === "REVIEW" ? st("flag", "Being checked by staff") : st("done", "Not counted");
+        items.push({ t: c.t, h: '<div class="row"><div><b>' + head + "</b><br><small>" + esc(when(c.day, c.t)) + "</small></div>" + amt + '<div class="st">' + tag + "</div></div>" });
+      });
+      S.perks.forEach(function (p) {
+        items.push({ t: p.t + 1, h: '<div class="row"><div><b>Free shower and a drink</b><br><small>Same-day perk · ' + esc(when(p.day, p.t)) + '</small></div><span class="amt none">Free</span><div class="st">' + st("ok", "Given") + "</div></div>" });
+      });
+      S.redemptions.forEach(function (x) {
+        var tag = x.status === "open" ? st("wait", "Code open") : x.status === "done" ? st("done", "Redeemed") : x.status === "expired" ? st("done", "Code ran out, points returned") : st("done", "Cancelled, points returned");
+        items.push({ t: x.createdAt, h: '<div class="row"><div><b>' + esc(x.name) + "</b><br><small>" + esc(when(x.day, x.createdAt)) + '</small></div><span class="amt' + (x.status === "done" || x.status === "open" ? "" : " none") + '">' + (x.status === "done" || x.status === "open" ? "−" + x.cost : "0") + '</span><div class="st">' + tag + "</div></div>" });
+      });
+      items.sort(function (a, b) { return b.t - a.t; });
+      return '<div class="screen">' + appTop() + '<div class="pad body grow"><div class="label">Activity</div>' +
+        (items.length ? items.map(function (i) { return i.h; }).join("") : '<div class="empty" style="margin-top:12px">Nothing yet. Your purchases and rewards will show up here.</div>') + "</div>" + tabs("activity") + "</div>";
+    }
+
+    if (v === "account") return '<div class="screen">' + appTop() + '<div class="pad body grow"><div class="label">Account</div>' +
+      '<div class="kv"><span>Name</span><b>' + esc(m.first + " " + m.last) + '</b></div><div class="kv"><span>Company</span><b>' + esc(m.company) + '</b></div>' +
+      '<div class="kv"><span>Mobile</span><b>' + esc(phoneFmt(m.phone)) + "</b><small>Confirmed by text code</small></div>" +
+      '<button type="button" class="block toggle" style="margin-top:12px" role="switch" aria-checked="' + m.offers + '" data-act="toggle-offers"><span><b>Offers by text</b><small>' + (m.offers ? "On. You can turn this off at any time." : "Off. Archer will not text you offers.") + '</small></span><i class="' + (m.offers ? "on" : "") + '"></i><em>' + (m.offers ? "On" : "Off") + "</em></button>" +
+      '<button type="button" class="plain-link" data-act="d-go:kept">See what Archer keeps about you</button>' +
+      '<button type="button" class="plain-link" data-act="doc:terms">Terms</button><button type="button" class="plain-link" data-act="doc:privacy">Privacy notice</button>' +
+      '<button type="button" class="plain-link" data-act="logout">Log out</button><button type="button" class="plain-link" data-act="d-go:delete">Delete my account</button></div>' + tabs("account") + "</div>";
+
+    if (v === "kept") return '<div class="screen join">' + miniTop("account") + '<div class="pad body grow" style="padding-top:0"><h2>What Archer keeps about you</h2>' +
+      '<p><span class="example-tag">Proposed</span> The final list is set with a lawyer.</p><ul class="kept"><li>Your name: ' + esc(m.first + " " + m.last) + "</li><li>The company you drive for: " + esc(m.company) + "</li><li>Your mobile number: " + esc(phoneFmt(m.phone)) + "</li>" +
+      "<li>Whether you said yes to offers by text, and when: " + (m.offers ? "yes" : "no") + ", " + esc(when(m.offersDay, m.offersAt)) + "</li><li>Your fuel purchases that earned points: the day, the gallons and the points</li><li>The rewards you used</li></ul>" +
+      '<p style="margin-top:12px">Archer Rewards never sees your card number.</p></div></div>';
+
+    if (v === "delete") return '<div class="screen join">' + miniTop("account") + '<div class="pad body grow" style="padding-top:0"><h2>Delete your account?</h2>' +
+      "<p>Your name, company and mobile number are erased, and your " + plural(pts, "point") + " " + (pts === 1 ? "is" : "are") + " lost. This cannot be undone.</p>" + '<p class="exnote"><span class="example-tag">Proposed</span> What has to be kept, and for how long, is set with a lawyer.</p></div>' +
+      '<div class="pad actions"><button type="button" class="btn black" data-act="delete-confirm">Delete my account</button><button type="button" class="btn ghost" data-act="d-go:account">Keep my account</button></div></div>';
+
+    S.d.view = "home";
+    return driverHTML();
+  }
+
+  /* ================= counter app ================= */
+  function keys(dot) {
+    return '<div class="keys">' + ["1", "2", "3", "4", "5", "6", "7", "8", "9", dot ? "." : "", "0", "del"].map(function (k) {
+      if (!k) return "<span></span>";
+      return '<button type="button" data-act="key:' + k + '"' + (k === "del" ? ' aria-label="Delete"' : "") + ">" + (k === "del" ? "⌫" : k) + "</button>";
+    }).join("") + "</div>";
+  }
+  function counterTop(signedIn) {
+    return '<div class="counter-top"><img src="' + LOGO_A + '" alt=""><span class="name">Counter</span>' +
+      (signedIn ? '<button type="button" class="cashier" data-act="c-signout" aria-label="' + esc(S.c.cashier) + ', sign out">' + esc(S.c.cashier) + "</button>" : "") + "</div>";
+  }
+  function shift() {
+    var rec = S.claims.length, given = S.redemptions.filter(function (r) { return r.status === "done"; }).length + S.perks.length;
+    return '<div class="shift"><span><b>' + rec + "</b>" + (rec === 1 ? "purchase" : "purchases") + ' recorded</span><span style="text-align:right"><b>' + given + "</b>" + (given === 1 ? "reward" : "rewards") + " given</span></div>";
+  }
+
+  function counterHTML() {
+    var c = S.c, v = c.view, m = S.member, msg = c.msg ? '<div class="cmsg" role="alert">' + esc(c.msg) + (c.noMember ? '<button type="button" class="btn black" data-act="c-use-alex">Use the example member, Alex</button>' : "") + "</div>" : "";
+    if (!m && ["record", "recorded", "redeem-confirm", "redeem-done"].indexOf(v) !== -1) v = c.view = "scan";
+
+    if (v === "pin") return '<div class="screen">' + counterTop(false) +
+      '<div class="center"><h2 style="font-size:32px">Cashier sign-in</h2><p>Pick your name, then type your PIN.</p></div>' +
+      '<div class="chips">' + ["Cashier 1", "Cashier 2"].map(function (n) { return '<button type="button" data-act="cashier:' + n + '" aria-pressed="' + (c.cashier === n) + '">' + n + "</button>"; }).join("") + "</div>" +
+      '<div class="pin" role="img" aria-label="' + c.pin.length + ' of 4 digits typed">' + [0, 1, 2, 3].map(function (i) { return '<i class="' + (i < c.pin.length ? "on" : "") + '"></i>'; }).join("") + "</div>" +
+      '<p class="fine mid"><span class="example-tag">Example</span> Any 4 digits work.</p>' + keys(false) + "</div>";
+
+    if (v === "scan") {
+      var seg = '<div class="seg"><button type="button" class="' + (c.tab === "record" ? "on" : "") + '" data-act="c-tab:record">Record purchase</button><button type="button" class="' + (c.tab === "redeem" ? "on" : "") + '" data-act="c-tab:redeem">Redeem reward</button></div>';
+      if (c.tab === "record") return '<div class="screen">' + counterTop(true) + seg +
+        '<button type="button" class="finder" data-act="c-scan"><i></i><span><b>Scan member card</b><small>Tap here to scan (example)</small></span></button>' + msg + shift() + "</div>";
+      return '<div class="screen">' + counterTop(true) + seg +
+        '<button type="button" class="finder small" data-act="c-redeem-scan"><i></i><span><b>Scan reward code</b><small>Tap here to scan (example)</small></span></button>' +
+        '<div class="entry single active"><span>Or type the 6 digits</span><b>' + esc(c.digits.slice(0, 3) + (c.digits.length > 3 ? " " + c.digits.slice(3) : "")) + "</b></div>" + msg + keys(false) +
+        '<div class="cactions"><button type="button" class="btn red" data-act="c-redeem-check"' + (c.digits.length === 6 ? "" : " disabled") + ">Check code</button></div></div>";
+    }
+
+    if (v === "record") {
+      var rx = receiptInHand();
+      return '<div class="screen">' + counterTop(true) +
+        '<div class="member"><b>' + esc(m.first) + "</b>" + st("ok", "Member") + '<button type="button" class="cancel" data-act="c-next">Cancel</button></div>' +
+        '<div class="rx"><span class="example-tag">Example receipt</span><button type="button" data-act="c-other">Another</button><b>No. ' + rx.no + " · " + gal(rx.mgal) + " gal · " + money(rx.totalCents) + "</b></div>" +
+        '<div class="entries"><button type="button" class="entry' + (c.field === "no" ? " active" : "") + '" data-act="c-field:no"><span>Receipt number</span><b>' + esc(c.no) + "</b></button>" +
+        '<button type="button" class="entry' + (c.field === "total" ? " active" : "") + '" data-act="c-field:total"><span>Receipt total</span><b>' + (c.total ? "$" + esc(c.total) : "") + "</b></button></div>" +
+        msg + keys(true) + '<div class="cactions"><button type="button" class="btn red" data-act="c-record">Record purchase</button></div></div>';
+    }
+
+    if (v === "recorded") {
+      var cl = byId(S.claims, c.claimId), mine = perkOn(S.day), secs = Math.round(cl.ms / 1000), panel, acts;
+      if (c.perkGiven) {
+        panel = '<div class="perk">' + st("ok", "Given") + "<b>Free shower and a coffee or fountain drink</b><small>Hand them to " + esc(m.first) + ". It is checked against tomorrow's sales report.</small></div>";
+        acts = '<button type="button" class="btn ghost" data-act="c-next">Next customer</button>';
+      } else if (mine) {
+        panel = '<div class="perk"><div class="q">Today\'s perk</div><b>Already given to ' + esc(m.first) + " today</b><small>One per member per day.</small></div>";
+        acts = '<button type="button" class="btn ghost" data-act="c-next">Next customer</button>';
+      } else {
+        panel = '<div class="perk"><div class="q">50 gallons or more on the receipt?</div><b>Free shower and a coffee or fountain drink</b><small>One per member per day. Checked against tomorrow\'s sales report.</small></div>';
+        acts = '<button type="button" class="btn red" data-act="c-perk">Give today\'s perk</button><button type="button" class="btn ghost" data-act="c-next">No perk, next customer</button>';
+      }
+      return '<div class="screen">' + counterTop(true) + '<div class="grow center-wrap"><div class="center"><div class="done-mark" style="width:60px;height:60px;margin-bottom:12px"><span style="display:grid;width:28px;height:28px">' + ICON.big + "</span></div>" +
+        '<h2 style="font-size:34px">Recorded</h2><p>' + esc(m.first) + '\'s points confirm tomorrow morning.</p><p class="took">That took ' + plural(secs, "second") + ".</p></div>" + panel + '</div><div class="cactions">' + acts + "</div></div>";
+    }
+
+    if (v === "redeem-confirm") {
+      var r = byId(S.redemptions, c.redemptionId);
+      return '<div class="screen">' + counterTop(true) + '<div class="member"><b>' + esc(m.first) + "</b>" + st("ok", "Member") + "</div>" +
+        '<div class="perk" style="margin-top:4px"><div class="q">Reward</div><b>' + esc(r.name) + "</b><small>" + r.cost + " points · code " + r.code.slice(0, 3) + " " + r.code.slice(3) + "</small></div>" +
+        '<ol class="todo"><li>Hand over the reward</li><li>Ring the reward key on the register</li><li>Confirm here</li></ol>' +
+        '<p class="fine">The reward key does not exist on the register yet. It has to be set up before launch.</p>' + msg +
+        '<div class="cactions"><button type="button" class="btn red" data-act="c-redeem-confirm">Confirm reward given</button><button type="button" class="btn ghost" data-act="c-next">Cancel</button></div></div>';
+    }
+
+    if (v === "redeem-done") {
+      var d = byId(S.redemptions, c.redemptionId);
+      return '<div class="screen">' + counterTop(true) + '<div class="grow center-wrap"><div class="center"><div class="done-mark"><span style="display:grid;width:46px;height:46px">' + ICON.big + "</span></div><h2>Done</h2><p>" + esc(d.name) + " given to " + esc(m.first) + ". " + d.cost + " points used.</p></div></div>" +
+        '<div class="cactions"><button type="button" class="btn ghost" data-act="c-next">Next customer</button></div></div>';
+    }
+    c.view = "pin";
+    return counterHTML();
+  }
+
+  /* ================= owner console ================= */
+  function exText(x) {
+    var c = byId(S.claims, x.claimId) || x.snap;
+    if (x.kind === "total") return ["Receipt total did not match", "Cashier typed " + money(c.totalCents) + " for receipt " + c.no + ". The register shows " + money(x.sale.totalCents) + "."];
+    if (x.kind === "notfound") return ["Receipt number not in the sales report", "Cashier typed receipt " + c.no + " with a total of " + money(c.totalCents) + ". No sale has that number that day."];
+    return ["Perk given on a fill under 50 gallons", "A shower and a drink were given. The register shows " + gal(x.sale.mgal) + " gallons on receipt " + c.no + "."];
+  }
+
+  function ownerHTML() {
+    var o = S.o, m = S.member, open = openExceptions(), body = "";
+    var nav = [["overview", "Overview"], ["morning", "Morning check"], ["drivers", "Drivers"], ["rewards", "Rewards"]].map(function (n) {
+      return '<button type="button" data-act="o-nav:' + n[0] + '"' + (o.view === n[0] ? ' aria-current="page"' : "") + "><span>" + n[1] + "</span>" + (n[0] === "morning" && open.length ? '<span class="count" aria-label="' + open.length + ' need a person">' + open.length + "</span>" : "") + "</button>";
+    }).join("");
+    var lastUp = S.uploads[S.uploads.length - 1], doneRewards = S.redemptions.filter(function (r) { return r.status === "done"; }).length;
+
+    if (o.view === "overview") {
+      body = '<div class="admin-head"><h3>Overview<small>This week at Archer Travel Center</small></h3><span class="example-tag">Made-up numbers</span></div>' +
+        '<div class="tiles"><div class="tile"><div class="label">Members</div><b>' + (211 + (m ? 1 : 0)) + '</b><small>18 new this week</small></div><div class="tile"><div class="label">Fuel sold to members</div><b>14%</b><small>of all gallons</small></div>' +
+        '<div class="tile"><div class="label">Rewards given</div><b>' + (37 + doneRewards + S.perks.length) + '</b><small>last 7 days</small></div><div class="tile dark"><div class="label">Points not yet used</div><b>' + (9480 + available()).toLocaleString("en-US") + "</b><small>what the station owes in rewards</small></div></div>" +
+        '<div class="panel import"><div><b>Daily sales report</b><br><small>' + (lastUp ? "Last one loaded " + esc(when(lastUp.upDay, lastUp.t)) + "." : "Not loaded yet in this example.") + (open.length ? " " + plural(open.length, "item") + " need a person." : "") + '</small></div><button type="button" class="abtn" data-act="o-nav:morning">Open the morning check</button></div>' +
+        '<div class="panel"><div class="label">At the counter, in this example</div><div class="stats"><div><b>' + S.claims.length + "</b><small>" + (S.claims.length === 1 ? "purchase" : "purchases") + " recorded</small></div><div><b>" + (S.timings.length ? Math.round(median(S.timings) / 1000) + " s" : "–") + "</b><small>typical time per sale</small></div>" +
+        "<div><b>" + (S.timings.length ? Math.round(Math.max.apply(null, S.timings) / 1000) + " s" : "–") + "</b><small>slowest sale</small></div><div><b>" + S.perks.length + "</b><small>" + (S.perks.length === 1 ? "same-day perk" : "same-day perks") + "</small></div><div><b>" + doneRewards + "</b><small>" + (doneRewards === 1 ? "reward" : "rewards") + " redeemed</small></div></div>" +
+        '<p class="small">These five are real: they count what was tapped on the counter screen. Time runs from the scan to tapping Record purchase.</p></div>' +
+        '<div class="panel"><div class="label">Member fill-ups by day</div><div class="bars">' + [["Mon", 48], ["Tue", 62], ["Wed", 55], ["Thu", 71], ["Fri", 90], ["Sat", 66], ["Sun", 40]].map(function (b, i) { return '<div class="' + (i === 4 ? "today" : "") + '"><i style="height:' + b[1] + '%"></i><span>' + b[0] + "</span></div>"; }).join("") + "</div></div>";
+    }
+
+    if (o.view === "morning") {
+      var waitingNow = S.claims.filter(function (c) { return c.status === "RECORDED"; }).length, tiles = "", rows;
+      if (lastUp) {
+        var dayClaims = S.claims.filter(function (c) { return c.day === lastUp.day; }), okN = dayClaims.filter(function (c) { return c.status === "VERIFIED"; }).length;
+        tiles = '<div class="tiles"><div class="tile"><div class="label">Recorded at the counter</div><b>' + dayClaims.length + '</b></div><div class="tile"><div class="label">Confirmed, points given</div><b>' + okN + "</b></div>" +
+          '<div class="tile"><div class="label">Same-day perks given</div><b>' + S.perks.filter(function (p) { return p.day === lastUp.day; }).length + '</b></div><div class="tile dark"><div class="label">Need a person</div><b>' + open.length + "</b></div></div>";
+      }
+      rows = S.exceptions.slice().reverse().map(function (x) {
+        var c = byId(S.claims, x.claimId) || x.snap, t = exText(x), detail = "";
+        if (o.open === x.id && x.status === "open") {
+          detail = '<div class="detail">' +
+            (x.kind === "total" ? "<p>If the cashier mistyped, use the register's total: the purchase is confirmed and the points go to the member.</p>" : x.kind === "notfound" ? "<p>Without a matching sale there is nothing to give points for.</p>" : "<p>The perk was already handed over. This is for a word with the cashier.</p>") +
+            '<div class="acts">' + (x.kind === "total" ? '<button type="button" class="abtn solid" data-act="o-fix:' + x.id + '">Use the register\'s total and confirm</button><button type="button" class="abtn" data-act="o-reject:' + x.id + '">Reject this purchase</button>' : x.kind === "notfound" ? '<button type="button" class="abtn solid" data-act="o-reject:' + x.id + '">Reject this purchase</button>' : '<button type="button" class="abtn solid" data-act="o-ack:' + x.id + '">Mark as talked through</button>') + "</div></div>";
+        }
+        return '<li class="ex"><div class="ex-main"><b>' + t[0] + "</b><p>" + esc(t[1]) + "</p><small>" + esc(when(c.day, c.t)) + " · " + esc(c.cashier) + '</small></div><div class="ex-act">' +
+          (x.status === "open" ? '<button type="button" class="review" data-act="o-review:' + x.id + '" aria-expanded="' + (o.open === x.id) + '">' + (o.open === x.id ? "Close" : "Review") + "</button>" : st("done", x.outcome)) + "</div>" + detail + "</li>";
+      }).join("");
+      body = '<div class="admin-head"><h3>Morning check<small>Purchases recorded at the counter, checked against the register</small></h3><span class="example-tag">Example</span></div>' +
+        '<div class="panel upload"><div class="import"><div><b>Daily sales report</b><br><small>' + (lastUp ? "Loaded " + esc(when(lastUp.upDay, lastUp.t)) + ", covering " + esc(dayWord(lastUp.day)) + "." : "Not loaded yet. In the real system someone uploads it once each morning.") + "</small></div>" + (lastUp ? st("ok", "Loaded") : st("wait", "Waiting")) + "</div>" +
+        '<button type="button" class="abtn solid" data-act="o-upload">Skip to tomorrow morning and upload the sales report</button><small style="color:var(--muted)">' + (waitingNow ? plural(waitingNow, "purchase") + " recorded today " + (waitingNow === 1 ? "is" : "are") + " waiting for it." : "Nothing recorded at the counter is waiting right now.") + "</small></div>" + tiles +
+        '<div class="panel"><div class="label">Needs a person</div>' + (rows ? '<ul class="exlist">' + rows + "</ul>" :
+          '<div class="empty" style="margin-top:10px">' + (lastUp ? "Nothing needs a person. Every purchase matched the sales report." : "Nothing here yet. Mismatches show up after the sales report is loaded.") + "</div>") + "</div>";
+    }
+
+    if (o.view === "drivers") {
+      var fills = S.claims.filter(function (c) { return c.status === "VERIFIED"; }), gals = fills.reduce(function (s, c) { return s + c.mgal; }, 0), detailD = "";
+      if (m && o.driverOpen) {
+        detailD = '<div class="detail"><h4>' + esc(m.first + " " + m.last) + "</h4><p>" + esc(m.company) + " · " + esc(phoneFmt(m.phone)) + " · joined " + esc(dayWord(m.joinedDay)) + "</p>" +
+          "<p><b>Permissions.</b> Terms and privacy notice: agreed when joining. Offers by text: " + (m.offers ? "yes" : "no") + ", set " + esc(when(m.offersDay, m.offersAt)) + ".</p>" +
+          "<p><b>Points history.</b> " + (S.ledger.length ? "" : "Nothing yet.") + "</p>" +
+          (S.ledger.length ? '<div class="scroll-x"><table><thead><tr><th>What</th><th>When</th><th>Points</th></tr></thead><tbody>' + S.ledger.map(function (e) { return "<tr><td>" + esc(e.label) + "</td><td>" + esc(when(e.day, e.t)) + "</td><td>" + (e.pts > 0 ? "+" : "") + e.pts + "</td></tr>"; }).join("") + "<tr><td><b>Available now</b></td><td></td><td><b>" + available() + "</b></td></tr></tbody></table></div>" : "") +
+          '<p style="margin-top:8px">Entries are only ever added, never changed.</p></div>';
+      }
+      body = '<div class="admin-head"><h3>Drivers<small>Everyone who has joined, and who they drive for</small></h3><span class="example-tag">Made-up people</span></div>' +
+        '<div class="tiles"><div class="tile"><div class="label">Drivers</div><b>' + (211 + (m ? 1 : 0)) + '</b><small>18 new this week</small></div><div class="tile"><div class="label">Companies named</div><b>64</b><small>at signup</small></div><div class="tile"><div class="label">Said yes to texts</div><b>' + (131 + (m && m.offers ? 1 : 0)) + "</b><small>nobody else gets offers</small></div></div>" +
+        '<div class="panel"><div class="scroll-x"><table><thead><tr><th>Driver</th><th>Company</th><th>Mobile</th><th>Last 30 days</th><th>Texts</th></tr></thead><tbody>' +
+        (m ? "<tr><td><b>" + esc(m.first + " " + m.last) + "</b><small>Joined " + esc(dayWord(m.joinedDay)) + ' · from the phone in this example</small><button type="button" class="review" style="margin-top:8px" data-act="o-driver" aria-expanded="' + o.driverOpen + '">' + (o.driverOpen ? "Close details" : "Open details") + "</button></td><td>" + esc(m.company) + "</td><td>" + esc(phoneFmt(m.phone)) + "</td><td>" + plural(fills.length, "fill") + "<small>" + gal(gals) + ' gal</small></td><td><span class="yn' + (m.offers ? " yes" : "") + '">' + (m.offers ? "Yes" : "No") + "</span></td></tr>" : "") +
+        BASE_DRIVERS.map(function (d) { return "<tr><td>" + d[0] + "<small>" + d[1] + "</small></td><td>" + d[2] + "</td><td>" + d[3] + "</td><td>" + d[4] + "<small>" + d[5] + '</small></td><td><span class="yn' + (d[6] ? " yes" : "") + '">' + (d[6] ? "Yes" : "No") + "</span></td></tr>"; }).join("") +
+        "</tbody></table></div></div>" + detailD +
+        '<div class="panel"><div class="label">Companies with the most drivers here</div><table style="margin-top:8px"><thead><tr><th>Company</th><th>Drivers</th><th>Gallons, 30 days</th></tr></thead><tbody><tr><td>Blue Mesa Freight</td><td>11</td><td>6,240</td></tr><tr><td>Kestrel Bulk Transport</td><td>7</td><td>3,910</td></tr><tr><td>Joshua Line Haul</td><td>5</td><td>2,480</td></tr></tbody></table>' +
+        '<p class="small">Cashiers see a first name only. A company is never told which of its drivers fuel here.</p></div>';
+    }
+
+    if (o.view === "rewards") {
+      body = '<div class="admin-head"><h3>Rewards<small>What drivers earn and what they can get</small></h3><span class="example-tag">Proposed</span></div>' +
+        '<div class="panel"><div class="label">Same-day perk</div><table style="margin-top:8px"><tbody><tr><td>Fill of 50 gallons or more<small>The fill size is decided. The cost and the daily limit are not approved yet.</small></td><td>Free shower (good for 7 days) and a coffee or fountain drink</td></tr><tr><td>Limit</td><td>One per member per day, checked the next morning</td></tr></tbody></table></div>' +
+        '<div class="panel"><div class="label">Earning points</div><table style="margin-top:8px"><tbody><tr><td>Diesel and DEF from the pump</td><td>1 point per gallon</td></tr><tr><td>Store purchases</td><td>No points for now</td></tr><tr><td>Fuel paid by fleet card</td><td>Not decided</td></tr></tbody></table></div>' +
+        '<div class="panel"><div class="label">Rewards drivers can pick</div><table style="margin-top:8px"><thead><tr><th>Reward</th><th>Points</th></tr></thead><tbody>' + REWARDS.map(function (r) { return "<tr><td>" + esc(r.name) + (r.note ? "<small>" + esc(r.note) + "</small>" : "") + "</td><td>" + r.cost + "</td></tr>"; }).join("") + "</tbody></table>" +
+        '<p class="small">Changing any of this needs the owner\'s approval and is recorded. Editing is not part of this example.</p></div>';
+    }
+    return '<div class="console"><nav class="side" aria-label="Owner console sections"><div class="brand"><img src="' + LOGO_A + '" alt=""><span>Rewards admin</span></div>' + nav + '</nav><div class="main admin">' + body + "</div></div>";
+  }
+
+  /* ================= actions ================= */
+  function validateJoin() {
+    var f = S.form, e = {}, d = phoneDigits(f.phone);
+    if (!f.first.trim()) e.first = "Enter your first name.";
+    if (!f.last.trim()) e.last = "Enter your last name.";
+    if (!f.company.trim()) e.company = "Enter the company you drive for, or tap the owner-operator button.";
+    if (d.length !== 10) e.phone = "Enter a 10-digit US mobile number.";
+    else if (S.member && S.member.phone === d) e.phone = "You are already a member. Log in instead.";
+    if (!f.agree) e.agree = "Tick the box to confirm you are 18 or older and agree.";
+    return e;
+  }
+  function startVerify(kind) { S.d.verifyFor = kind; S.d.resendAt = Date.now() + 30000; S.d.note = ""; S.form.code = ""; S.errors = {}; S.d.view = "verify"; }
+  function counterReset() { var c = S.c; c.no = ""; c.total = ""; c.field = "no"; c.msg = ""; c.noMember = false; c.perkGiven = false; c.digits = ""; c.skip = 0; }
+  function beginRecord() { counterReset(); S.c.startedAt = Date.now(); S.c.view = "record"; }
+  function closeEx(id, outcome) { var x = byId(S.exceptions, id); x.status = "closed"; x.outcome = outcome; S.o.open = null; return x; }
+
+  function act(name, arg) {
+    var c = S.c, m = S.member, r, x, e;
+    switch (name) {
+      case "role": S.role = arg; break;
+      case "reset": S = fresh(S.role); closeHelp(); break;
+      case "help": openHelp(); return;
+      case "help-close": closeHelp(); return;
+      case "intro-close": closeIntro(); return;
+
+      /* driver */
+      case "d-go":
+        if (["home", "rewards", "card", "activity", "account"].indexOf(arg) !== -1 && S.d.view !== arg) S.d.note = "";
+        S.errors = {}; S.d.view = arg; break;
+      case "doc": S.d.doc = arg; S.d.docBack = S.signedIn ? "account" : "join"; S.d.view = "doc"; break;
+      case "try-alex": makeMember(EXAMPLE, true); S.d.note = ""; S.d.view = "home"; break;
+      case "fill-example": S.form.first = EXAMPLE.first; S.form.last = EXAMPLE.last; S.form.company = EXAMPLE.company; S.form.phone = phoneFmt(EXAMPLE.phone); S.form.agree = true; S.errors = {}; break;
+      case "owner-op": S.form.company = "Owner-operator"; delete S.errors.company; break;
+      case "submit-join":
+        e = validateJoin(); S.errors = e;
+        if (Object.keys(e).length) { focusBad = true; break; }
+        S.d.pending = { first: S.form.first, last: S.form.last, company: S.form.company, phone: S.form.phone, offers: S.form.offers };
+        startVerify("join"); break;
+      case "submit-login":
+        if (!m || phoneDigits(S.form.loginPhone) !== m.phone) { S.errors = { loginPhone: phoneDigits(S.form.loginPhone).length === 10 ? "No account with that number. Join instead." : "Enter a 10-digit US mobile number." }; focusBad = true; break; }
+        startVerify("login"); break;
+      case "submit-code":
+        if (!/^\d{6}$/.test(S.form.code.trim())) { S.errors = { code: "Enter the 6 digits from the text." }; focusBad = true; break; }
+        if (S.d.verifyFor === "join") { makeMember(S.d.pending, true); S.d.note = "Welcome to Archer Rewards, " + S.member.first + "."; S.form = fresh().form; }
+        else { S.signedIn = true; S.d.note = ""; }
+        S.errors = {}; S.d.view = "home"; break;
+      case "resend": S.d.resendAt = Date.now() + 30000; S.d.note = "A new code is on its way."; break;
+      case "get":
+        if (openRedemption()) { S.d.view = "redeem"; break; }
+        r = reward(arg);
+        if (available() < r.cost) break;
+        S.redemptions.push({ id: S.seq++, reward: r.id, name: r.name, cost: r.cost, code: String(Math.floor(100000 + Math.random() * 900000)), status: "open", day: S.day, createdAt: Date.now(), expiresAt: Date.now() + CODE_MS });
+        post("RESERVE", -r.cost, "Held for a reward: " + r.name); S.d.note = ""; S.d.view = "redeem"; break;
+      case "cancel-redeem":
+        r = openRedemption();
+        if (r) { r.status = "cancelled"; post("RELEASE", r.cost, "Returned: the code was cancelled"); S.d.note = "Cancelled. Your " + r.cost + " points are back."; }
+        S.d.view = "rewards"; break;
+      case "toggle-offers": m.offers = !m.offers; m.offersDay = S.day; m.offersAt = Date.now(); break;
+      case "logout": S.signedIn = false; S.d.note = ""; S.d.view = "landing"; break;
+      case "delete-confirm":
+        S.member = null; S.signedIn = false; S.claims = []; S.perks = []; S.redemptions = []; S.ledger = []; S.exceptions = [];
+        S.o.driverOpen = false; S.o.open = null; S.form = fresh().form; S.d = fresh().d; c.view = c.view === "pin" ? "pin" : "scan"; counterReset(); break;
+
+      /* counter */
+      case "cashier": c.cashier = arg; break;
+      case "c-signout": c.pin = ""; c.view = "pin"; counterReset(); break;
+      case "key":
+        if (c.view === "pin") {
+          c.pin = arg === "del" ? c.pin.slice(0, -1) : (c.pin + arg).slice(0, 4);
+          if (c.pin.length === 4) { c.pin = ""; c.tab = "record"; c.view = "scan"; counterReset(); }
+        } else if (c.view === "scan" && c.tab === "redeem") {
+          c.msg = ""; c.digits = arg === "del" ? c.digits.slice(0, -1) : (c.digits + arg).slice(0, 6);
+        } else if (c.view === "record") {
+          c.msg = "";
+          if (c.field === "no") {
+            if (arg === "del") c.no = c.no.slice(0, -1);
+            else if (arg !== "." && c.no.length < 4) { c.no += arg; if (c.no.length === 4) c.field = "total"; }
+          } else if (arg === "del") {
+            if (c.total) c.total = c.total.slice(0, -1); else c.field = "no";
+          } else if (arg === ".") {
+            if (c.total && c.total.indexOf(".") === -1) c.total += ".";
+          } else if (c.total.indexOf(".") === -1 ? c.total.length < 5 : c.total.split(".")[1].length < 2) c.total += arg;
+        }
+        break;
+      case "c-tab": c.tab = arg; c.msg = ""; c.noMember = false; c.digits = ""; break;
+      case "c-scan":
+        if (!m) { c.msg = "No member card to scan yet. Join on the driver's phone first."; c.noMember = true; break; }
+        beginRecord(); break;
+      case "c-use-alex": makeMember(EXAMPLE, true); S.d.view = "home"; beginRecord(); break;
+      case "c-field": c.field = arg; break;
+      case "c-other": c.skip += 1; break;
+      case "c-record":
+        var cents = parseCents(c.total);
+        if (c.no.length !== 4) { c.msg = "The receipt number is 4 digits."; c.field = "no"; break; }
+        if (cents === null || cents === 0) { c.msg = "Type the receipt total, like 556.48."; c.field = "total"; break; }
+        if (claimedToday(c.no)) { c.msg = "That receipt is already recorded today."; c.field = "no"; break; }
+        var ms = Date.now() - c.startedAt;
+        S.claims.push({ id: S.seq++, day: S.day, t: Date.now(), no: c.no, totalCents: cents, cashier: c.cashier, status: "RECORDED", points: 0, mgal: 0, ms: ms });
+        S.timings.push(ms); c.claimId = S.seq - 1; counterReset(); c.view = "recorded";
+        if (S.d.view === "card") { S.d.view = "home"; S.d.note = ""; }
+        break;
+      case "c-perk":
+        if (!perkOn(S.day)) { S.perks.push({ id: S.seq++, day: S.day, t: Date.now(), claimId: c.claimId, cashier: c.cashier }); c.perkGiven = true; }
+        break;
+      case "c-next": counterReset(); c.tab = "record"; c.view = "scan"; break;
+      case "c-redeem-scan":
+        r = openRedemption();
+        if (!m || !r) { c.msg = "No reward code to scan. The driver picks a reward on their phone first."; break; }
+        c.redemptionId = r.id; c.msg = ""; c.view = "redeem-confirm"; break;
+      case "c-redeem-check":
+        r = S.redemptions.filter(function (q) { return q.code === c.digits; }).pop();
+        if (!r) { c.msg = "That code is not valid. Check the 6 digits."; break; }
+        if (r.status !== "open") { c.msg = r.status === "done" ? "That code was already used." : r.status === "expired" ? "That code has run out. The driver can get a new one." : "That code was cancelled."; break; }
+        c.redemptionId = r.id; c.msg = ""; c.view = "redeem-confirm"; break;
+      case "c-redeem-confirm":
+        r = byId(S.redemptions, c.redemptionId);
+        if (!r || r.status !== "open") { counterReset(); c.tab = "redeem"; c.view = "scan"; c.msg = "That code is no longer open. The driver can get a new one."; break; }
+        r.status = "done"; r.doneAt = Date.now(); r.cashier = c.cashier; post("REDEEM", 0, "Reward given: " + r.name);
+        if (S.d.view === "redeem") { S.d.view = "home"; S.d.note = "Enjoy your " + r.name.toLowerCase() + "."; }
+        c.view = "redeem-done"; break;
+
+      /* owner */
+      case "o-nav": S.o.view = arg; S.o.open = null; break;
+      case "o-driver": S.o.driverOpen = !S.o.driverOpen; break;
+      case "o-review": S.o.open = S.o.open === Number(arg) ? null : Number(arg); break;
+      case "o-upload":
+        var day = S.day, reg = register(day);
+        S.day += 1; S.uploads.push({ day: day, upDay: S.day, t: Date.now() });
+        S.claims.filter(function (q) { return q.day === day && q.status === "RECORDED"; }).forEach(function (q) {
+          var sale = reg[q.no];
+          if (!sale) { q.status = "REVIEW"; S.exceptions.push({ id: S.seq++, kind: "notfound", claimId: q.id, status: "open" }); }
+          else if (sale.totalCents !== q.totalCents) { q.status = "REVIEW"; S.exceptions.push({ id: S.seq++, kind: "total", claimId: q.id, sale: sale, status: "open" }); }
+          else verifyClaim(q, sale);
+        });
+        S.perks.filter(function (p) { return p.day === day; }).forEach(function (p) {
+          var q = byId(S.claims, p.claimId), sale = q && reg[q.no];
+          if (sale && sale.mgal < PERK_MIN) S.exceptions.push({ id: S.seq++, kind: "perk", claimId: q.id, sale: sale, status: "open" });
+        });
+        if (S.d.view === "home" || S.d.view === "verify") S.d.note = "";
+        break;
+      case "o-fix": x = closeEx(Number(arg), "Confirmed"); verifyClaim(byId(S.claims, x.claimId), x.sale); break;
+      case "o-reject": x = closeEx(Number(arg), "Rejected"); byId(S.claims, x.claimId).status = "REJECTED"; break;
+      case "o-ack": closeEx(Number(arg), "Talked through"); break;
+      default: return;
+    }
+    render();
+  }
+
+  /* ================= drawing and events ================= */
+  function paint(id, html, key) {
+    var el = document.getElementById(id), body = el.querySelector(".body"), top = body && el.getAttribute("data-key") === key ? body.scrollTop : 0;
+    el.innerHTML = html; el.setAttribute("data-key", key);
+    body = el.querySelector(".body");
+    if (body) body.scrollTop = top;
+  }
+  function render() {
+    document.body.setAttribute("data-role", S.role);
+    Array.prototype.forEach.call(document.querySelectorAll(".roles button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-act") === "role:" + S.role)); });
+    paint("driver", driverHTML(), S.d.view);
+    paint("counter", counterHTML(), S.c.view + S.c.tab);
+    paint("owner", ownerHTML(), S.o.view);
+    if (focusBad) { focusBad = false; var bad = document.querySelector('#driver [aria-invalid="true"], #driver .bad input'); if (bad) bad.focus(); }
+    tickText();
+  }
+  function tickText() {
+    var now = Date.now();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-left]"), function (el) { el.textContent = mmss(Number(el.getAttribute("data-left")) - now); });
+    var left = 30000 - (now % 30000);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-window]"), function (el) { el.textContent = mmss(left); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-window-bar]"), function (el) { el.style.width = Math.round(left / 300) + "%"; });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-resend]"), function (el) {
+      var wait = S.d.resendAt - now;
+      el.disabled = wait > 0; el.textContent = wait > 0 ? "Send a new code (" + mmss(wait) + ")" : "Send a new code";
+    });
+  }
+  function tick() {
+    var now = Date.now(), changed = false, w = Math.floor(now / 30000);
+    S.redemptions.forEach(function (r) {
+      if (r.status === "open" && now >= r.expiresAt) { r.status = "expired"; post("RELEASE", r.cost, "Returned: the code ran out"); changed = true; if (S.d.view === "redeem") { S.d.view = "rewards"; S.d.note = "That code ran out. Your " + r.cost + " points are back."; } }
+    });
+    if (w !== lastWindow) { lastWindow = w; if (S.signedIn && S.d.view === "card") changed = true; }
+    if (changed) render(); else tickText();
+  }
+  function openHelp() {
+    if (!window.matchMedia("(max-width: 719px)").matches) { document.getElementById("tryit").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    document.getElementById("help-body").innerHTML = document.getElementById("tryit").innerHTML;
+    document.getElementById("help").hidden = false;
+  }
+  function closeHelp() { document.getElementById("help").hidden = true; }
+  // On a phone the "Example only" banner is hidden to save room, so the page opens with a notice instead.
+  function openIntro() {
+    if (!window.matchMedia("(max-width: 719px)").matches) return;
+    document.getElementById("intro").hidden = false;
+    var b = document.querySelector('[data-act="intro-close"]'); if (b) b.focus();
+  }
+  function closeIntro() { document.getElementById("intro").hidden = true; }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-act]") : null;
+    // Submit buttons are handled on the click itself, so the forms also work where a page is not allowed to submit forms.
+    var sb = e.target.closest ? e.target.closest("[data-form] [type=submit]") : null;
+    if (sb) { e.preventDefault(); if (!sb.disabled) act("submit-" + sb.closest("[data-form]").getAttribute("data-form")); return; }
+    if (e.target.id === "help") { closeHelp(); return; }
+    if (!b || b.disabled) return;
+    var raw = b.getAttribute("data-act"), cut = raw.indexOf(":");
+    act(cut === -1 ? raw : raw.slice(0, cut), cut === -1 ? undefined : raw.slice(cut + 1));
+  });
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t.name || !(t.name in S.form)) return;
+    S.form[t.name] = t.type === "checkbox" ? t.checked : t.value;
+    if (S.errors[t.name]) {
+      delete S.errors[t.name];
+      var lab = t.closest("label"), err = lab && (lab.querySelector(".err") || lab.nextElementSibling);
+      if (err && err.classList.contains("err")) err.parentNode.removeChild(err);
+      if (lab) lab.classList.remove("bad");
+      t.removeAttribute("aria-invalid");
+    }
+  });
+  document.addEventListener("submit", function (e) {
+    var kind = e.target.getAttribute("data-form");
+    e.preventDefault();
+    if (kind) act("submit-" + kind);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeHelp(); closeIntro(); } });
+
+  S = fresh("driver");
+  render();
+  openIntro();
+  setInterval(tick, 1000);
+})();
+
+</script>
+</body>
+</html>
